@@ -9,7 +9,7 @@
 <body>
   <header class="site-header"><a href="/">Briefcases</a></header>
   <main>
-    <h1>Law School Directory</h1>
+    <h1>Law School Directory</h1><p><a href="/schools/new">Add a school</a></p>
     <form action="/" method="get">
       <label for="school-search">Search by school name</label>
       <div class="search-row">
@@ -24,7 +24,7 @@
       <ul class="school-list">
         <% for (const school of schools) { %>
           <li>
-            <h2><%= school.name %></h2>
+            <h2><a href="/schools/<%= school.id %>"><%= school.name %></a></h2>
             <p><%= school.city %>, <%= school.state %></p>
           </li>
         <% } %>
@@ -33,3 +33,4 @@
   </main>
 </body>
 </html>
+

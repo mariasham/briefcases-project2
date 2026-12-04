@@ -1,18 +1,71 @@
-const schools = [
-  { id: 'emory', name: 'Emory University School of Law', city: 'Atlanta', state: 'GA' },
-  { id: 'georgia-state', name: 'Georgia State University College of Law', city: 'Atlanta', state: 'GA' },
-  { id: 'uga', name: 'University of Georgia School of Law', city: 'Athens', state: 'GA' },
-  { id: 'harvard', name: 'Harvard Law School', city: 'Cambridge', state: 'MA' },
-  { id: 'ucla', name: 'UCLA School of Law', city: 'Los Angeles', state: 'CA' }
+const fs = require('node:fs');
+const path = require('node:path');
+const { randomUUID } = require('node:crypto');
+
+const starterSchools = [
+  { id: 'emory', name: 'Emory University School of Law', city: 'Atlanta', state: 'GA', url: 'https://law.emory.edu/admission/juris-doctor-jd/' },
+  { id: 'georgia-state', name: 'Georgia State University College of Law', city: 'Atlanta', state: 'GA', url: 'https://law.gsu.edu/admissions/how-to-apply/jd/' },
+  { id: 'uga', name: 'University of Georgia School of Law', city: 'Athens', state: 'GA', url: 'https://law.uga.edu/jd-admissions' },
+  { id: 'harvard', name: 'Harvard Law School', city: 'Cambridge', state: 'MA', url: 'https://hls.harvard.edu/jdadmissions/apply-to-harvard-law-school/jdapplicants/' },
+  { id: 'ucla', name: 'UCLA School of Law', city: 'Los Angeles', state: 'CA', url: 'https://law.ucla.edu/admissions/jd-admissions' }
 ];
 
-/**
- * Returns schools whose names contain the search term, ignoring case.
- * A blank search returns the full directory.
- */
-function searchSchools(query = '') {
-  const term = typeof query === 'string' ? query.trim().toLowerCase() : '';
-  return schools.filter((school) => school.name.toLowerCase().includes(term));
+const stateCodes = new Set(
+  'AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY'.split(' ')
+);
+
+/** Creates a school directory backed by the given JSON file. */
+function createSchoolDirectory(dataFile) {
+  function readSchools() {
+    try {
+      return JSON.parse(fs.readFileSync(dataFile, 'utf8'));
+    } catch (error) {
+      if (error.code === 'ENOENT') return starterSchools;
+      throw error;
+    }
+  }
+
+  /** Finds schools by partial name, ignoring capitalization. */
+  function searchSchools(query = '') {
+    const term = query.trim().toLowerCase();
+    return readSchools().filter((school) => school.name.toLowerCase().includes(term));
+  }
+
+  /** Returns the school with the given ID, if it exists. */
+  function findSchool(id) {
+    return readSchools().find((school) => school.id === id);
+  }
+
+  /** Validates the submitted fields and saves a new school when they are valid. */
+  function addSchool(input) {
+    const clean = (value) => typeof value === 'string' ? value.trim() : '';
+    const school = {
+      name: clean(input.name),
+      city: clean(input.city),
+      state: clean(input.state).toUpperCase(),
+      url: clean(input.url)
+    };
+    const errors = [];
+
+    if (!school.name || school.name.length > 150) errors.push('Enter a school name of up to 150 characters.');
+    if (!school.city || school.city.length > 100) errors.push('Enter a city of up to 100 characters.');
+    if (!stateCodes.has(school.state)) errors.push('Enter a valid two-letter state code, such as GA.');
+    const url = URL.parse(school.url);
+    if (!url || !['http:', 'https:'].includes(url.protocol)) {
+      errors.push('Enter an admissions link starting with https:// or http://.');
+    }
+    if (errors.length) return { school, errors };
+
+    school.id = randomUUID();
+    const schools = [...readSchools(), school];
+    fs.mkdirSync(path.dirname(dataFile), { recursive: true });
+    const temporaryFile = `${dataFile}.tmp`;
+    fs.writeFileSync(temporaryFile, JSON.stringify(schools, null, 2));
+    fs.renameSync(temporaryFile, dataFile);
+    return { school, errors };
+  }
+
+  return { searchSchools, findSchool, addSchool };
 }
 
-module.exports = { searchSchools };
+module.exports = { createSchoolDirectory };
