@@ -106,3 +106,37 @@ test('invalid application updates leave the saved status and notes intact', asyn
   assert.equal(saved.status, 'Applied');
   assert.equal(saved.notes, 'Keep this note.');
 });
+
+test('school and application favorites save independently and show the current status', async (t) => {
+  const { url, dataFile } = await startTestApp(t);
+
+  async function saveFavorite(type, saved) {
+    const response = await fetch(`${url}/schools/emory/favorites/${type}`, {
+      method: 'POST',
+      body: new URLSearchParams({ saved }),
+      redirect: 'manual'
+    });
+    assert.equal(response.status, 303);
+  }
+
+  await saveFavorite('school', 'true');
+  await saveFavorite('application', 'true');
+  await saveFavorite('school', 'false');
+
+  const reopened = createSchoolDirectory(dataFile);
+  reopened.updateApplication('emory', { status: 'Waitlisted', notes: '' });
+  const { favoriteSchools, favoriteApplications } = reopened.listFavorites();
+
+  assert.deepEqual(favoriteSchools, []);
+  assert.deepEqual(favoriteApplications.map((school) => school.id), ['emory']);
+
+  const page = await fetch(`${url}/favorites`);
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.match(html, /No favorite schools yet/);
+  assert.match(html, /Emory University School of Law/);
+  assert.match(html, /Waitlisted/);
+
+  await saveFavorite('application', 'false');
+  assert.deepEqual(reopened.listFavorites().favoriteApplications, []);
+});
