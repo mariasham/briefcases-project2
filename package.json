@@ -6,14 +6,17 @@
   "scripts": {
     "test": "node --test",
     "start": "node index.js",
-    "check": "node --check index.js && node --check src/school-directory.js && node --check test/app.test.js"
+    "check": "node --check index.js && node --check src/school-directory.js && node --check src/state-map.js && node --check test/app.test.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "d3-geo": "^3.1.2",
     "ejs": "^7.0.2",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
   }
 }
