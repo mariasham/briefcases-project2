@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Applications | Briefcases</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <%- include('partials/header', { active: 'applications' }) %>
+
+        <main>
+            <h1>My Applications</h1>
+
+            <form class="status-filter" action="/applications" method="get">
+                <label for="status">Filter by status</label>
+                <div class="search-row">
+                    <select id="status" name="status">
+                        <option value="">All statuses</option>
+                        <% for (const option of applicationStatuses) { %>
+                            <option value="<%= option %>" <%=status===option ? 'selected' : '' %>>
+                                <%= option %>
+                            </option>
+                            <% } %>
+                    </select>
+                    <button type="submit">Filter</button>
+                </div>
+            </form>
+
+            <% if (schools.length===0) { %>
+                <p class="empty-state">
+                    No applications to show. <a href="/">Explore schools</a> to start tracking one.
+                </p>
+                <% } else { %>
+                    <ul class="school-list">
+                        <% for (const school of schools) { %>
+                            <li>
+                                <h2><a href="/schools/<%= school.id %>">
+                                        <%= school.name %>
+                                    </a></h2>
+                                <span class="status-badge"><strong>Status:</strong>
+                                    <%= school.status ?? 'Planned' %>
+                                </span>
+                                <p><a href="/schools/<%= school.id %>#application-heading">View progress</a></p>
+                                <% if (school.notes) { %>
+                                    <p class="application-notes">
+                                        <%= school.notes %>
+                                    </p>
+                                    <% } %>
+                            </li>
+                            <% } %>
+                    </ul>
+                    <% } %>
+        </main>
+</body>
+
+</html>

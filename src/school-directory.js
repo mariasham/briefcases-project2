@@ -2,26 +2,26 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 
-const starterSchools = [
-  { id: 'emory', name: 'Emory University School of Law', city: 'Atlanta', state: 'GA', url: 'https://law.emory.edu/admission/juris-doctor-jd/' },
-  { id: 'georgia-state', name: 'Georgia State University College of Law', city: 'Atlanta', state: 'GA', url: 'https://law.gsu.edu/admissions/how-to-apply/jd/' },
-  { id: 'uga', name: 'University of Georgia School of Law', city: 'Athens', state: 'GA', url: 'https://law.uga.edu/jd-admissions' },
-  { id: 'harvard', name: 'Harvard Law School', city: 'Cambridge', state: 'MA', url: 'https://hls.harvard.edu/jdadmissions/apply-to-harvard-law-school/jdapplicants/' },
-  { id: 'ucla', name: 'UCLA School of Law', city: 'Los Angeles', state: 'CA', url: 'https://law.ucla.edu/admissions/jd-admissions' }
-];
+const catalogSchools = require('./school-catalog.json');
 
 const stateCodes = new Set(
-  'AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY'.split(' ')
+  'AK AL AR AZ CA CO CT DC DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR PA PR RI SC SD TN TX UT VA VT WA WI WV WY'.split(' ')
 );
 
 /** Creates a school directory backed by the given JSON file. */
 const applicationStatuses = ['Planned', 'Applied', 'Accepted', 'Rejected', 'Waitlisted'];
+
 function createSchoolDirectory(dataFile) {
   function readSchools() {
     try {
-      return JSON.parse(fs.readFileSync(dataFile, 'utf8'));
+      const savedSchools = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
+      const merged = new Map(catalogSchools.map((school) => [school.id, school]));
+      for (const school of savedSchools) {
+        merged.set(school.id, { ...merged.get(school.id), ...school });
+      }
+      return [...merged.values()];
     } catch (error) {
-      if (error.code === 'ENOENT') return starterSchools;
+      if (error.code === 'ENOENT') return catalogSchools;
       throw error;
     }
   }
@@ -66,7 +66,19 @@ function createSchoolDirectory(dataFile) {
   function writeSchools(schools) {
     fs.mkdirSync(path.dirname(dataFile), { recursive: true });
     const temporaryFile = `${dataFile}.tmp`;
-    fs.writeFileSync(temporaryFile, JSON.stringify(schools, null, 2));
+    const catalogById = new Map(catalogSchools.map((school) => [school.id, school]));
+    const changed = [];
+    for (const school of schools) {
+      const original = catalogById.get(school.id);
+      if (!original) {
+        changed.push(school);
+        continue;
+      }
+
+      const overrides = Object.entries(school).filter(([field, value]) => value !== original[field]);
+      if (overrides.length) changed.push({ id: school.id, ...Object.fromEntries(overrides) });
+    }
+    fs.writeFileSync(temporaryFile, JSON.stringify(changed, null, 2));
     fs.renameSync(temporaryFile, dataFile);
   }
 
@@ -94,7 +106,7 @@ function createSchoolDirectory(dataFile) {
     return { school: updatedSchool, errors };
   }
 
-    /** Returns the schools and applications marked as favorites. */
+  /** Returns the schools and applications marked as favorites. */
   function listFavorites() {
     const schools = readSchools();
     return {
@@ -119,7 +131,16 @@ function createSchoolDirectory(dataFile) {
     return { school: schools[index] };
   }
 
-  return { searchSchools, findSchool, addSchool, updateApplication, listFavorites, setFavorite };
+  /** Lists saved applications and filters them by their current status. */
+  function listApplications(status) {
+    const tracked = readSchools().filter((school) => school.status || school.favoriteApplication);
+    return {
+      status,
+      schools: tracked.filter((school) => !status || (school.status ?? 'Planned') === status)
+    };
+  }
+
+  return { searchSchools, findSchool, addSchool, updateApplication, listFavorites, setFavorite, listApplications };
 }
 
 module.exports = { createSchoolDirectory, applicationStatuses };

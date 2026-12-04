@@ -1,0 +1,1565 @@
+[
+    {
+        "id": "akron",
+        "name": "The University of Akron School of Law",
+        "city": "Akron",
+        "state": "OH",
+        "profileUrl": "https://www.lsac.org/node/2755",
+        "url": "https://www.uakron.edu/law/"
+    },
+    {
+        "id": "alabama",
+        "name": "The University of Alabama School of Law",
+        "city": "Tuscaloosa",
+        "state": "AL",
+        "profileUrl": "https://www.lsac.org/node/2816",
+        "url": "http://www.law.ua.edu/"
+    },
+    {
+        "id": "albany-law-school",
+        "name": "Albany Law School",
+        "city": "Albany",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/2817",
+        "url": "http://www.albanylaw.edu/"
+    },
+    {
+        "id": "american-university",
+        "name": "American University Washington College of Law",
+        "city": "Washington",
+        "state": "DC",
+        "profileUrl": "https://www.lsac.org/node/3196",
+        "url": "http://www.wcl.american.edu/"
+    },
+    {
+        "id": "appalachian-school-of-law",
+        "name": "Appalachian School of Law",
+        "city": "Grundy",
+        "state": "VA",
+        "profileUrl": "https://www.lsac.org/node/3199",
+        "url": "http://www.asl.edu/"
+    },
+    {
+        "id": "arizona-state-university",
+        "name": "Arizona State University—Sandra Day O’Connor College of Law",
+        "city": "Phoenix",
+        "state": "AZ",
+        "profileUrl": "https://www.lsac.org/node/3197",
+        "url": "http://www.law.asu.edu/"
+    },
+    {
+        "id": "arizona",
+        "name": "The University of Arizona James E. Rogers College of Law",
+        "city": "Tucson",
+        "state": "AZ",
+        "profileUrl": "https://www.lsac.org/node/3198",
+        "url": "http://www.law.arizona.edu/"
+    },
+    {
+        "id": "arkansas-at-little-rock",
+        "name": "University of Arkansas at Little Rock, William H. Bowen School of Law",
+        "city": "Little Rock",
+        "state": "AR",
+        "profileUrl": "https://www.lsac.org/node/3201",
+        "url": "http://ualr.edu/law"
+    },
+    {
+        "id": "arkansas",
+        "name": "University of Arkansas School of Law",
+        "city": "Fayetteville",
+        "state": "AR",
+        "profileUrl": "https://www.lsac.org/node/3200",
+        "url": "http://law.uark.edu/"
+    },
+    {
+        "id": "atlanta-s-john-marshall-law-school",
+        "name": "Atlanta’s John Marshall Law School",
+        "city": "Atlanta",
+        "state": "GA",
+        "profileUrl": "https://www.lsac.org/node/3202",
+        "url": "http://www.johnmarshall.edu/"
+    },
+    {
+        "id": "ave-maria-school-of-law",
+        "name": "Ave Maria School of Law",
+        "city": "Naples",
+        "state": "FL",
+        "profileUrl": "https://www.lsac.org/node/3203",
+        "url": "http://www.avemarialaw.edu/"
+    },
+    {
+        "id": "baltimore",
+        "name": "University of Baltimore School of Law",
+        "city": "Baltimore",
+        "state": "MD",
+        "profileUrl": "https://www.lsac.org/node/3204",
+        "url": "http://law.ubalt.edu/"
+    },
+    {
+        "id": "barry-university",
+        "name": "Barry University Dwayne O. Andreas School of Law",
+        "city": "Orlando",
+        "state": "FL",
+        "profileUrl": "https://www.lsac.org/node/3205",
+        "url": "http://www.barry.edu/law"
+    },
+    {
+        "id": "baylor-university",
+        "name": "Baylor University School of Law",
+        "city": "Waco",
+        "state": "TX",
+        "profileUrl": "https://www.lsac.org/node/3206",
+        "url": "http://www.baylor.edu/law"
+    },
+    {
+        "id": "belmont-university",
+        "name": "Belmont University College of Law",
+        "city": "Nashville",
+        "state": "TN",
+        "profileUrl": "https://www.lsac.org/node/3207",
+        "url": "http://www.belmont.edu/law"
+    },
+    {
+        "id": "boston-college",
+        "name": "Boston College Law School",
+        "city": "Boston",
+        "state": "MA",
+        "profileUrl": "https://www.lsac.org/node/3208",
+        "url": "http://www.bc.edu/law"
+    },
+    {
+        "id": "boston-university",
+        "name": "Boston University School of Law",
+        "city": "Boston",
+        "state": "MA",
+        "profileUrl": "https://www.lsac.org/node/3209",
+        "url": "http://www.bu.edu/law"
+    },
+    {
+        "id": "brigham-young-university",
+        "name": "Brigham Young University—J. Reuben Clark Law School",
+        "city": "Provo",
+        "state": "UT",
+        "profileUrl": "https://www.lsac.org/node/3210",
+        "url": "http://www.law.byu.edu/"
+    },
+    {
+        "id": "brooklyn-law-school",
+        "name": "Brooklyn Law School",
+        "city": "New York City",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3211",
+        "url": "http://www.brooklaw.edu/"
+    },
+    {
+        "id": "buffalo-university-at",
+        "name": "University at Buffalo School of Law, The State University of New York",
+        "city": "Buffalo",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3212",
+        "url": "http://www.law.buffalo.edu/"
+    },
+    {
+        "id": "california-western-school-of-law",
+        "name": "California Western School of Law",
+        "city": "San Diego",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3218",
+        "url": "http://www.cwsl.edu/"
+    },
+    {
+        "id": "california-berkeley",
+        "name": "University of California, Berkeley, School of Law",
+        "city": "Berkeley",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3213",
+        "url": "http://www.law.berkeley.edu/"
+    },
+    {
+        "id": "california-davis",
+        "name": "University of California, Davis School of Law (King Hall)",
+        "city": "Davis",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3214",
+        "url": "https://law.ucdavis.edu/"
+    },
+    {
+        "id": "california-irvine",
+        "name": "University of California, Irvine School of Law",
+        "city": "Irvine",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3216",
+        "url": "http://www.law.uci.edu/"
+    },
+    {
+        "id": "ucla",
+        "name": "UCLA School of Law",
+        "city": "Los Angeles",
+        "state": "CA",
+        "url": "https://law.ucla.edu/admissions/jd-admissions"
+    },
+    {
+        "id": "california-san-francisco",
+        "name": "University of California Law San Francisco (formerly UC Hastings)",
+        "city": "San Francisco",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3215",
+        "url": "http://www.uclawsf.edu/"
+    },
+    {
+        "id": "campbell-university",
+        "name": "Campbell University, Norman Adrian Wiggins School of Law",
+        "city": "Raleigh",
+        "state": "NC",
+        "profileUrl": "https://www.lsac.org/node/3219",
+        "url": "https://law.campbell.edu/"
+    },
+    {
+        "id": "capital-university-law-school",
+        "name": "Capital University Law School",
+        "city": "Columbus",
+        "state": "OH",
+        "profileUrl": "https://www.lsac.org/node/3220",
+        "url": "http://www.law.capital.edu/"
+    },
+    {
+        "id": "cardozo-yeshiva-university",
+        "name": "Benjamin N. Cardozo School of Law, Yeshiva University",
+        "city": "New York City",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3225",
+        "url": "http://www.cardozo.yu.edu/"
+    },
+    {
+        "id": "case-western-reserve-university",
+        "name": "Case Western Reserve University School of Law",
+        "city": "Cleveland",
+        "state": "OH",
+        "profileUrl": "https://www.lsac.org/node/3226",
+        "url": "https://case.edu/law"
+    },
+    {
+        "id": "catholic-america",
+        "name": "The Catholic University of America, Columbus School of Law",
+        "city": "Washington",
+        "state": "DC",
+        "profileUrl": "https://www.lsac.org/node/3227",
+        "url": "http://www.law.edu/"
+    },
+    {
+        "id": "chapman-university",
+        "name": "Chapman University Dale E. Fowler School of Law",
+        "city": "Orange",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3228",
+        "url": "http://www.chapman.edu/law"
+    },
+    {
+        "id": "charleston-school-of-law",
+        "name": "Charleston School of Law",
+        "city": "Charleston",
+        "state": "SC",
+        "profileUrl": "https://www.lsac.org/node/3229",
+        "url": "https://www.charlestonlaw.edu/"
+    },
+    {
+        "id": "chicago",
+        "name": "The University of Chicago Law School",
+        "city": "Chicago",
+        "state": "IL",
+        "profileUrl": "https://www.lsac.org/node/3230",
+        "url": "http://www.law.uchicago.edu/"
+    },
+    {
+        "id": "chicago-kent-illinois-institute-of-technology",
+        "name": "Chicago-Kent College of Law, Illinois Institute of Technology",
+        "city": "Chicago",
+        "state": "IL",
+        "profileUrl": "https://www.lsac.org/node/3231",
+        "url": "http://www.kentlaw.iit.edu/"
+    },
+    {
+        "id": "cincinnati",
+        "name": "University of Cincinnati Donald P. Klekamp College of Law",
+        "city": "Cincinnati",
+        "state": "OH",
+        "profileUrl": "https://www.lsac.org/node/3232",
+        "url": "http://www.law.uc.edu/"
+    },
+    {
+        "id": "city-new-york",
+        "name": "City University of New York School of Law",
+        "city": "New York City",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3233",
+        "url": "http://prospective.law.cuny.edu/"
+    },
+    {
+        "id": "cleveland-state-university",
+        "name": "Cleveland State University College of Law",
+        "city": "Cleveland",
+        "state": "OH",
+        "profileUrl": "https://www.lsac.org/node/3234",
+        "url": "http://www.csulaw.org/"
+    },
+    {
+        "id": "colorado",
+        "name": "University of Colorado Law School",
+        "city": "Boulder",
+        "state": "CO",
+        "profileUrl": "https://www.lsac.org/node/3246",
+        "url": "http://www.colorado.edu/law"
+    },
+    {
+        "id": "columbia-university",
+        "name": "Columbia University School of Law",
+        "city": "New York City",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3245",
+        "url": "http://www.law.columbia.edu/admissions"
+    },
+    {
+        "id": "connecticut",
+        "name": "UConn School of Law",
+        "city": "Hartford",
+        "state": "CT",
+        "profileUrl": "https://www.lsac.org/node/3244",
+        "url": "http://www.law.uconn.edu/"
+    },
+    {
+        "id": "cooley-law-school",
+        "name": "Cooley Law School",
+        "city": "Lansing",
+        "state": "MI",
+        "profileUrl": "https://www.lsac.org/node/3408",
+        "url": "https://www.cooley.edu/"
+    },
+    {
+        "id": "cornell-university",
+        "name": "Cornell Law School",
+        "city": "Ithaca",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3243",
+        "url": "http://www.lawschool.cornell.edu/"
+    },
+    {
+        "id": "creighton-university",
+        "name": "Creighton University School of Law",
+        "city": "Omaha",
+        "state": "NE",
+        "profileUrl": "https://www.lsac.org/node/3242",
+        "url": "https://www.creighton.edu/law?utm_source=lsac&utm_medium=directory&utm_campaign=lsac_sol_jd&utm_content=contact&utm_term=page"
+    },
+    {
+        "id": "dayton",
+        "name": "University of Dayton School of Law",
+        "city": "Dayton",
+        "state": "OH",
+        "profileUrl": "https://www.lsac.org/node/3241",
+        "url": "http://www.udayton.edu/law"
+    },
+    {
+        "id": "denver",
+        "name": "University of Denver Sturm College of Law",
+        "city": "Denver",
+        "state": "CO",
+        "profileUrl": "https://www.lsac.org/node/3240",
+        "url": "http://www.law.du.edu/"
+    },
+    {
+        "id": "depaul-university",
+        "name": "DePaul University College of Law",
+        "city": "Chicago",
+        "state": "IL",
+        "profileUrl": "https://www.lsac.org/node/3239",
+        "url": "http://law.depaul.edu/"
+    },
+    {
+        "id": "detroit-mercy",
+        "name": "University of Detroit Mercy School of Law",
+        "city": "Detroit",
+        "state": "MI",
+        "profileUrl": "https://www.lsac.org/node/3252",
+        "url": "https://law.udmercy.edu/"
+    },
+    {
+        "id": "district-of-columbia",
+        "name": "University of the District of Columbia—David A. Clarke School of Law",
+        "city": "Washington",
+        "state": "DC",
+        "profileUrl": "https://www.lsac.org/node/3251",
+        "url": "https://law.udc.edu/"
+    },
+    {
+        "id": "drake-university",
+        "name": "Drake University Law School",
+        "city": "Des Moines",
+        "state": "IA",
+        "profileUrl": "https://www.lsac.org/node/3250",
+        "url": "http://www.drake.edu/law"
+    },
+    {
+        "id": "drexel-university",
+        "name": "Drexel University Thomas R. Kline School of Law",
+        "city": "Philadelphia",
+        "state": "PA",
+        "profileUrl": "https://www.lsac.org/node/3253",
+        "url": "http://drexel.edu/law"
+    },
+    {
+        "id": "duke-university",
+        "name": "Duke University School of Law",
+        "city": "Durham",
+        "state": "NC",
+        "profileUrl": "https://www.lsac.org/node/3249",
+        "url": "https://law.duke.edu/"
+    },
+    {
+        "id": "duquesne-university",
+        "name": "Duquesne University Thomas R. Kline School of Law",
+        "city": "Pittsburgh",
+        "state": "PA",
+        "profileUrl": "https://www.lsac.org/node/3254",
+        "url": "https://www.duq.edu/academics/colleges-and-schools/law/index.php"
+    },
+    {
+        "id": "elon-university",
+        "name": "Elon University School of Law",
+        "city": "Greensboro",
+        "state": "NC",
+        "profileUrl": "https://www.lsac.org/node/3255",
+        "url": "http://www.law.elon.edu/"
+    },
+    {
+        "id": "emory",
+        "name": "Emory University School of Law",
+        "city": "Atlanta",
+        "state": "GA",
+        "url": "https://law.emory.edu/admission/juris-doctor-jd/"
+    },
+    {
+        "id": "faulkner-university",
+        "name": "Faulkner University, Thomas Goode Jones School of Law",
+        "city": "Montgomery",
+        "state": "AL",
+        "profileUrl": "https://www.lsac.org/node/3257",
+        "url": "http://www.faulkner.edu/law"
+    },
+    {
+        "id": "florida-a-m-university",
+        "name": "Florida A&M University College of Law",
+        "city": "Orlando",
+        "state": "FL",
+        "profileUrl": "https://www.lsac.org/node/3258",
+        "url": "http://www.law.famu.edu/"
+    },
+    {
+        "id": "florida-international-university",
+        "name": "Florida International University College of Law",
+        "city": "Miami",
+        "state": "FL",
+        "profileUrl": "https://www.lsac.org/node/3261",
+        "url": "http://law.fiu.edu/"
+    },
+    {
+        "id": "florida-state-university",
+        "name": "Florida State University College of Law",
+        "city": "Tallahassee",
+        "state": "FL",
+        "profileUrl": "https://www.lsac.org/node/3262",
+        "url": "http://www.law.fsu.edu/"
+    },
+    {
+        "id": "florida",
+        "name": "University of Florida, Fredric G. Levin College of Law",
+        "city": "Gainesville",
+        "state": "FL",
+        "profileUrl": "https://www.lsac.org/node/3260",
+        "url": "http://www.law.ufl.edu/"
+    },
+    {
+        "id": "fordham-university",
+        "name": "Fordham University School of Law",
+        "city": "New York City",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3263",
+        "url": "http://law.fordham.edu/"
+    },
+    {
+        "id": "george-mason-university",
+        "name": "George Mason University, Antonin Scalia Law School",
+        "city": "Arlington",
+        "state": "VA",
+        "profileUrl": "https://www.lsac.org/node/3268",
+        "url": "http://www.law.gmu.edu/"
+    },
+    {
+        "id": "george-washington-university",
+        "name": "The George Washington University Law School",
+        "city": "Washington",
+        "state": "DC",
+        "profileUrl": "https://www.lsac.org/node/3267",
+        "url": "http://www.law.gwu.edu/"
+    },
+    {
+        "id": "georgetown-university",
+        "name": "Georgetown University Law Center",
+        "city": "Washington",
+        "state": "DC",
+        "profileUrl": "https://www.lsac.org/node/3266",
+        "url": "http://www.law.georgetown.edu/admissions-financial-aid"
+    },
+    {
+        "id": "georgia-state",
+        "name": "Georgia State University College of Law",
+        "city": "Atlanta",
+        "state": "GA",
+        "url": "https://law.gsu.edu/admissions/how-to-apply/jd/"
+    },
+    {
+        "id": "uga",
+        "name": "University of Georgia School of Law",
+        "city": "Athens",
+        "state": "GA",
+        "url": "https://law.uga.edu/jd-admissions"
+    },
+    {
+        "id": "gonzaga-university",
+        "name": "Gonzaga University School of Law",
+        "city": "Spokane",
+        "state": "WA",
+        "profileUrl": "https://www.lsac.org/node/3272",
+        "url": "https://www.gonzaga.edu/school-of-law"
+    },
+    {
+        "id": "harvard",
+        "name": "Harvard Law School",
+        "city": "Cambridge",
+        "state": "MA",
+        "url": "https://hls.harvard.edu/jdadmissions/apply-to-harvard-law-school/jdapplicants/"
+    },
+    {
+        "id": "hawaii",
+        "name": "University of Hawai’i at Mānoa—William S. Richardson School of Law",
+        "city": "Honolulu",
+        "state": "HI",
+        "profileUrl": "https://www.lsac.org/node/3270",
+        "url": "https://law.hawaii.edu/"
+    },
+    {
+        "id": "hofstra-university",
+        "name": "Hofstra University—Maurice A. Deane School of Law",
+        "city": "Hempstead",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3269",
+        "url": "http://law.hofstra.edu/"
+    },
+    {
+        "id": "houston",
+        "name": "University of Houston Law Center",
+        "city": "Houston",
+        "state": "TX",
+        "profileUrl": "https://www.lsac.org/node/3282",
+        "url": "http://www.law.uh.edu/"
+    },
+    {
+        "id": "howard-university",
+        "name": "Howard University School of Law",
+        "city": "Washington",
+        "state": "DC",
+        "profileUrl": "https://www.lsac.org/node/3281",
+        "url": "http://www.law.howard.edu/"
+    },
+    {
+        "id": "idaho",
+        "name": "University of Idaho College of Law",
+        "city": "Moscow",
+        "state": "ID",
+        "profileUrl": "https://www.lsac.org/node/3280",
+        "url": "http://www.uidaho.edu/law"
+    },
+    {
+        "id": "illinois",
+        "name": "University of Illinois College of Law",
+        "city": "Champaign",
+        "state": "IL",
+        "profileUrl": "https://www.lsac.org/node/3278",
+        "url": "http://www.law.illinois.edu/"
+    },
+    {
+        "id": "illinois-chicago",
+        "name": "University of Illinois Chicago School of Law",
+        "city": "Chicago",
+        "state": "IL",
+        "profileUrl": "https://www.lsac.org/node/3279",
+        "url": "http://law.uic.edu"
+    },
+    {
+        "id": "indiana-university-bloomington",
+        "name": "Indiana University Maurer School of Law—Bloomington",
+        "city": "Bloomington",
+        "state": "IN",
+        "profileUrl": "https://www.lsac.org/node/3287",
+        "url": "http://law.indiana.edu/"
+    },
+    {
+        "id": "indiana-university-indianapolis",
+        "name": "Indiana University Robert H. McKinney School of Law",
+        "city": "Indianapolis",
+        "state": "IN",
+        "profileUrl": "https://www.lsac.org/node/3286",
+        "url": "http://mckinneylaw.iu.edu/"
+    },
+    {
+        "id": "inter-american-puerto-rico",
+        "name": "Inter American University School of Law",
+        "city": "San Juan",
+        "state": "PR",
+        "profileUrl": "https://www.lsac.org/node/3285",
+        "url": "http://www.derecho.inter.edu/"
+    },
+    {
+        "id": "iowa",
+        "name": "The University of Iowa College of Law",
+        "city": "Iowa City",
+        "state": "IA",
+        "profileUrl": "https://www.lsac.org/node/3284",
+        "url": "http://law.uiowa.edu/"
+    },
+    {
+        "id": "jacksonville-university",
+        "name": "Jacksonville University College of Law",
+        "city": "Jacksonville",
+        "state": "FL",
+        "profileUrl": "https://www.lsac.org/node/4978",
+        "url": "https://www.ju.edu/law/"
+    },
+    {
+        "id": "kansas",
+        "name": "The University of Kansas School of Law",
+        "city": "Lawrence",
+        "state": "KS",
+        "profileUrl": "https://www.lsac.org/node/3283",
+        "url": "http://www.law.ku.edu/"
+    },
+    {
+        "id": "kentucky",
+        "name": "University of Kentucky J. David Rosenberg College of Law",
+        "city": "Lexington",
+        "state": "KY",
+        "profileUrl": "https://www.lsac.org/node/3288",
+        "url": "https://law.uky.edu/"
+    },
+    {
+        "id": "lewis-clark-law-school",
+        "name": "Lewis & Clark Law School",
+        "city": "Portland",
+        "state": "OR",
+        "profileUrl": "https://www.lsac.org/node/3289",
+        "url": "http://law.lclark.edu/"
+    },
+    {
+        "id": "liberty-university",
+        "name": "Liberty University School of Law",
+        "city": "Lynchburg",
+        "state": "VA",
+        "profileUrl": "https://www.lsac.org/node/3290",
+        "url": "https://www.liberty.edu/law/"
+    },
+    {
+        "id": "lincoln-memorial-university",
+        "name": "Lincoln Memorial University—John J. Duncan, Jr. School of Law",
+        "city": "Knoxville",
+        "state": "TN",
+        "profileUrl": "https://www.lsac.org/node/3291",
+        "url": "https://law.lmunet.edu/"
+    },
+    {
+        "id": "louisiana-state-university",
+        "name": "Louisiana State University, Paul M. Hebert Law Center",
+        "city": "Baton Rouge",
+        "state": "LA",
+        "profileUrl": "https://www.lsac.org/node/3292",
+        "url": "http://www.law.lsu.edu/"
+    },
+    {
+        "id": "louisville",
+        "name": "University of Louisville Brandeis School of Law",
+        "city": "Louisville",
+        "state": "KY",
+        "profileUrl": "https://www.lsac.org/node/3293",
+        "url": "https://louisville.edu/law"
+    },
+    {
+        "id": "loyola-marymount-university-los-angeles",
+        "name": "Loyola Law School, Loyola Marymount University",
+        "city": "Los Angeles",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3294",
+        "url": "http://www.lls.edu/"
+    },
+    {
+        "id": "loyola-university-chicago",
+        "name": "Loyola University Chicago School of Law",
+        "city": "Chicago",
+        "state": "IL",
+        "profileUrl": "https://www.lsac.org/node/3295",
+        "url": "http://www.luc.edu/law"
+    },
+    {
+        "id": "loyola-university-new-orleans",
+        "name": "Loyola University New Orleans College of Law",
+        "city": "New Orleans",
+        "state": "LA",
+        "profileUrl": "https://www.lsac.org/node/3296",
+        "url": "http://law.loyno.edu/"
+    },
+    {
+        "id": "maine",
+        "name": "University of Maine School of Law",
+        "city": "Portland",
+        "state": "ME",
+        "profileUrl": "https://www.lsac.org/node/3297",
+        "url": "http://mainelaw.maine.edu/"
+    },
+    {
+        "id": "marquette-university",
+        "name": "Marquette University Law School",
+        "city": "Milwaukee",
+        "state": "WI",
+        "profileUrl": "https://www.lsac.org/node/3298",
+        "url": "http://law.marquette.edu/"
+    },
+    {
+        "id": "maryland",
+        "name": "University of Maryland Francis King Carey School of Law",
+        "city": "Baltimore",
+        "state": "MD",
+        "profileUrl": "https://www.lsac.org/node/3299",
+        "url": "http://www.law.umaryland.edu/"
+    },
+    {
+        "id": "massachusetts-dartmouth",
+        "name": "University of Massachusetts School of Law—Dartmouth",
+        "city": "Dartmouth",
+        "state": "MA",
+        "profileUrl": "https://www.lsac.org/node/3300",
+        "url": "http://www.umassd.edu/law"
+    },
+    {
+        "id": "memphis",
+        "name": "The University of Memphis—Cecil C. Humphreys School of Law",
+        "city": "Memphis",
+        "state": "TN",
+        "profileUrl": "https://www.lsac.org/node/3302",
+        "url": "http://www.memphis.edu/law"
+    },
+    {
+        "id": "mercer-university",
+        "name": "Mercer University School of Law",
+        "city": "Macon",
+        "state": "GA",
+        "profileUrl": "https://www.lsac.org/node/3303",
+        "url": "http://law.mercer.edu/"
+    },
+    {
+        "id": "miami",
+        "name": "University of Miami School of Law",
+        "city": "Miami",
+        "state": "FL",
+        "profileUrl": "https://www.lsac.org/node/3304",
+        "url": "http://www.law.miami.edu/"
+    },
+    {
+        "id": "michigan-state-university",
+        "name": "Michigan State University College of Law",
+        "city": "East Lansing",
+        "state": "MI",
+        "profileUrl": "https://www.lsac.org/node/3306",
+        "url": "http://www.law.msu.edu/"
+    },
+    {
+        "id": "michigan",
+        "name": "The University of Michigan Law School",
+        "city": "Ann Arbor",
+        "state": "MI",
+        "profileUrl": "https://www.lsac.org/node/3305",
+        "url": "http://www.law.umich.edu/"
+    },
+    {
+        "id": "minnesota",
+        "name": "University of Minnesota Law School",
+        "city": "Minneapolis",
+        "state": "MN",
+        "profileUrl": "https://www.lsac.org/node/3307",
+        "url": "http://www.law.umn.edu/"
+    },
+    {
+        "id": "mississippi-college",
+        "name": "Mississippi Christian University School of Law",
+        "city": "Jackson",
+        "state": "MS",
+        "profileUrl": "https://www.lsac.org/node/3309",
+        "url": "http://law.mc.edu/"
+    },
+    {
+        "id": "mississippi",
+        "name": "The University of Mississippi School of Law",
+        "city": "Oxford",
+        "state": "MS",
+        "profileUrl": "https://www.lsac.org/node/3308",
+        "url": "http://www.law.olemiss.edu/"
+    },
+    {
+        "id": "missouri",
+        "name": "University of Missouri School of Law",
+        "city": "Columbia",
+        "state": "MO",
+        "profileUrl": "https://www.lsac.org/node/3310",
+        "url": "http://law.missouri.edu/"
+    },
+    {
+        "id": "missouri-kansas-city",
+        "name": "University of Missouri—Kansas City School of Law",
+        "city": "Kansas City",
+        "state": "MO",
+        "profileUrl": "https://www.lsac.org/node/3311",
+        "url": "http://law.umkc.edu/"
+    },
+    {
+        "id": "mitchell-hamline-school-of-law",
+        "name": "Mitchell Hamline School of Law",
+        "city": "Saint Paul",
+        "state": "MN",
+        "profileUrl": "https://www.lsac.org/node/3312",
+        "url": "https://mitchellhamline.edu/"
+    },
+    {
+        "id": "montana",
+        "name": "University of Montana—Alexander Blewett III School of Law",
+        "city": "Missoula",
+        "state": "MT",
+        "profileUrl": "https://www.lsac.org/node/3313",
+        "url": "http://www.umt.edu/law/admissions"
+    },
+    {
+        "id": "nebraska",
+        "name": "University of Nebraska College of Law",
+        "city": "Lincoln",
+        "state": "NE",
+        "profileUrl": "https://www.lsac.org/node/3314",
+        "url": "http://law.unl.edu/"
+    },
+    {
+        "id": "nevada-las-vegas",
+        "name": "University of Nevada, Las Vegas, William S. Boyd School of Law",
+        "city": "Las Vegas",
+        "state": "NV",
+        "profileUrl": "https://www.lsac.org/node/3315",
+        "url": "http://www.law.unlv.edu/"
+    },
+    {
+        "id": "new-england-law-boston",
+        "name": "New England Law | Boston",
+        "city": "Boston",
+        "state": "MA",
+        "profileUrl": "https://www.lsac.org/node/3316",
+        "url": "http://www.nesl.edu/"
+    },
+    {
+        "id": "new-hampshire",
+        "name": "University of New Hampshire Franklin Pierce School of Law",
+        "city": "Concord",
+        "state": "NH",
+        "profileUrl": "https://www.lsac.org/node/3317",
+        "url": "http://law.unh.edu/"
+    },
+    {
+        "id": "new-mexico",
+        "name": "The University of New Mexico School of Law",
+        "city": "Albuquerque",
+        "state": "NM",
+        "profileUrl": "https://www.lsac.org/node/3318",
+        "url": "http://lawschool.unm.edu/"
+    },
+    {
+        "id": "new-york-law-school",
+        "name": "New York Law School",
+        "city": "New York City",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3319",
+        "url": "http://www.nyls.edu/"
+    },
+    {
+        "id": "new-york-university",
+        "name": "New York University School of Law",
+        "city": "New York City",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3321",
+        "url": "http://www.law.nyu.edu/"
+    },
+    {
+        "id": "north-carolina-central-university",
+        "name": "North Carolina Central University School of Law",
+        "city": "Durham",
+        "state": "NC",
+        "profileUrl": "https://www.lsac.org/node/3323",
+        "url": "http://law.nccu.edu/"
+    },
+    {
+        "id": "north-carolina",
+        "name": "University of North Carolina School of Law",
+        "city": "Chapel Hill",
+        "state": "NC",
+        "profileUrl": "https://www.lsac.org/node/3322",
+        "url": "http://www.law.unc.edu/"
+    },
+    {
+        "id": "north-dakota",
+        "name": "University of North Dakota School of Law",
+        "city": "Grand Forks",
+        "state": "ND",
+        "profileUrl": "https://www.lsac.org/node/3324",
+        "url": "https://law.und.edu/about/index.html"
+    },
+    {
+        "id": "north-texas-at-dallas",
+        "name": "University of North Texas Dallas College of Law",
+        "city": "Dallas",
+        "state": "TX",
+        "profileUrl": "https://www.lsac.org/node/3325",
+        "url": "http://lawschool.untsystem.edu/"
+    },
+    {
+        "id": "northeastern-university",
+        "name": "Northeastern University School of Law",
+        "city": "Boston",
+        "state": "MA",
+        "profileUrl": "https://www.lsac.org/node/3326",
+        "url": "http://www.northeastern.edu/law"
+    },
+    {
+        "id": "northern-illinois-university",
+        "name": "Northern Illinois University College of Law",
+        "city": "DeKalb",
+        "state": "IL",
+        "profileUrl": "https://www.lsac.org/node/3327",
+        "url": "http://www.niu.edu/law"
+    },
+    {
+        "id": "northern-kentucky-university",
+        "name": "Northern Kentucky University—Salmon P. Chase College of Law",
+        "city": "Highland Heights",
+        "state": "KY",
+        "profileUrl": "https://www.lsac.org/node/3328",
+        "url": "https://chaselaw.nku.edu/"
+    },
+    {
+        "id": "northwestern-university",
+        "name": "Northwestern Pritzker School of Law",
+        "city": "Chicago",
+        "state": "IL",
+        "profileUrl": "https://www.lsac.org/node/3329",
+        "url": "http://www.law.northwestern.edu/"
+    },
+    {
+        "id": "notre-dame",
+        "name": "Notre Dame Law School",
+        "city": "Notre Dame",
+        "state": "IN",
+        "profileUrl": "https://www.lsac.org/node/3330",
+        "url": "http://law.nd.edu/"
+    },
+    {
+        "id": "nova-southeastern-university",
+        "name": "Nova Southeastern University—Shepard Broad College of Law",
+        "city": "Fort Lauderdale",
+        "state": "FL",
+        "profileUrl": "https://www.lsac.org/node/3335",
+        "url": "https://www.law.nova.edu/"
+    },
+    {
+        "id": "ohio-northern-university",
+        "name": "Ohio Northern University—Claude W. Pettit College of Law",
+        "city": "Ada",
+        "state": "OH",
+        "profileUrl": "https://www.lsac.org/node/3336",
+        "url": "http://law.onu.edu/"
+    },
+    {
+        "id": "oklahoma-city-university",
+        "name": "Oklahoma City University School of Law",
+        "city": "Oklahoma City",
+        "state": "OK",
+        "profileUrl": "https://www.lsac.org/node/3339",
+        "url": "http://law.okcu.edu/"
+    },
+    {
+        "id": "oklahoma",
+        "name": "University of Oklahoma College of Law",
+        "city": "Norman",
+        "state": "OK",
+        "profileUrl": "https://www.lsac.org/node/3338",
+        "url": "http://www.law.ou.edu/"
+    },
+    {
+        "id": "oregon",
+        "name": "University of Oregon School of Law",
+        "city": "Eugene",
+        "state": "OR",
+        "profileUrl": "https://www.lsac.org/node/3340",
+        "url": "http://www.law.uoregon.edu/"
+    },
+    {
+        "id": "pace-university",
+        "name": "Pace University—Elisabeth Haub School of Law",
+        "city": "White Plains",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3341",
+        "url": "http://www.pace.edu/law"
+    },
+    {
+        "id": "pacific",
+        "name": "McGeorge School of Law, University of the Pacific",
+        "city": "Sacramento",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3301",
+        "url": "http://www.mcgeorge.edu/"
+    },
+    {
+        "id": "penn-state-dickinson-law",
+        "name": "Penn State Dickinson Law",
+        "city": "Carlisle",
+        "state": "PA",
+        "profileUrl": "https://www.lsac.org/node/3343",
+        "url": "https://dickinsonlaw.psu.edu/"
+    },
+    {
+        "id": "pennsylvania",
+        "name": "University of Pennsylvania Carey Law School",
+        "city": "Philadelphia",
+        "state": "PA",
+        "profileUrl": "https://www.lsac.org/node/3342",
+        "url": "http://www.law.upenn.edu/"
+    },
+    {
+        "id": "pepperdine-university",
+        "name": "Pepperdine University Rick J. Caruso School of Law",
+        "city": "Los Angeles",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3345",
+        "url": "http://law.pepperdine.edu/"
+    },
+    {
+        "id": "pittsburgh",
+        "name": "University of Pittsburgh School of Law",
+        "city": "Pittsburgh",
+        "state": "PA",
+        "profileUrl": "https://www.lsac.org/node/3346",
+        "url": "http://www.law.pitt.edu/"
+    },
+    {
+        "id": "pontifical-catholic-puerto-rico",
+        "name": "Pontifical Catholic University of Puerto Rico School of Law",
+        "city": "Ponce",
+        "state": "PR",
+        "profileUrl": "https://www.lsac.org/node/3347",
+        "url": "http://www.pucpr.edu/derecho"
+    },
+    {
+        "id": "puerto-rico",
+        "name": "University of Puerto Rico School of Law",
+        "city": "San Juan",
+        "state": "PR",
+        "profileUrl": "https://www.lsac.org/node/3348",
+        "url": "http://derecho.uprrp.edu/"
+    },
+    {
+        "id": "quinnipiac-university",
+        "name": "Quinnipiac University School of Law",
+        "city": "North Haven",
+        "state": "CT",
+        "profileUrl": "https://www.lsac.org/node/3349",
+        "url": "http://law.qu.edu/"
+    },
+    {
+        "id": "regent-university",
+        "name": "Regent University School of Law",
+        "city": "Virginia Beach",
+        "state": "VA",
+        "profileUrl": "https://www.lsac.org/node/3354",
+        "url": "http://www.regent.edu/law"
+    },
+    {
+        "id": "richmond",
+        "name": "University of Richmond School of Law",
+        "city": "Richmond",
+        "state": "VA",
+        "profileUrl": "https://www.lsac.org/node/3353",
+        "url": "http://law.richmond.edu/"
+    },
+    {
+        "id": "roger-williams-university",
+        "name": "Roger Williams University School of Law",
+        "city": "Bristol",
+        "state": "RI",
+        "profileUrl": "https://www.lsac.org/node/3352",
+        "url": "http://law.rwu.edu/"
+    },
+    {
+        "id": "rutgers-university",
+        "name": "Rutgers Law School",
+        "city": "Newark",
+        "state": "NJ",
+        "profileUrl": "https://www.lsac.org/node/3350",
+        "url": "http://www.law.rutgers.edu/"
+    },
+    {
+        "id": "saint-louis-university",
+        "name": "Saint Louis University School of Law",
+        "city": "St. Louis",
+        "state": "MO",
+        "profileUrl": "https://www.lsac.org/node/3355",
+        "url": "http://www.slu.edu/law"
+    },
+    {
+        "id": "samford-university",
+        "name": "Samford University, Cumberland School of Law",
+        "city": "Birmingham",
+        "state": "AL",
+        "profileUrl": "https://www.lsac.org/node/3359",
+        "url": "https://www.samford.edu/law/"
+    },
+    {
+        "id": "san-diego",
+        "name": "University of San Diego School of Law",
+        "city": "San Diego",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3360",
+        "url": "http://law.sandiego.edu/"
+    },
+    {
+        "id": "san-francisco",
+        "name": "University of San Francisco School of Law",
+        "city": "San Francisco",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3361",
+        "url": "http://www.usfca.edu/law"
+    },
+    {
+        "id": "santa-clara-university",
+        "name": "Santa Clara University School of Law",
+        "city": "Santa Clara",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3362",
+        "url": "http://law.scu.edu/"
+    },
+    {
+        "id": "seattle-university",
+        "name": "Seattle University School of Law",
+        "city": "Seattle",
+        "state": "WA",
+        "profileUrl": "https://www.lsac.org/node/3363",
+        "url": "https://law.seattleu.edu/"
+    },
+    {
+        "id": "seton-hall-university",
+        "name": "Seton Hall University School of Law",
+        "city": "Newark",
+        "state": "NJ",
+        "profileUrl": "https://www.lsac.org/node/3364",
+        "url": "http://law.shu.edu/"
+    },
+    {
+        "id": "south-carolina",
+        "name": "University of South Carolina Joseph F. Rice School of Law",
+        "city": "Columbia",
+        "state": "SC",
+        "profileUrl": "https://www.lsac.org/node/3366",
+        "url": "http://www.law.sc.edu/"
+    },
+    {
+        "id": "south-dakota",
+        "name": "The University of South Dakota Knudson School of Law",
+        "city": "Vermillion",
+        "state": "SD",
+        "profileUrl": "https://www.lsac.org/node/3367",
+        "url": "https://www.usd.edu/law"
+    },
+    {
+        "id": "south-texas-college-of-law-houston",
+        "name": "South Texas College of Law Houston",
+        "city": "Houston",
+        "state": "TX",
+        "profileUrl": "https://www.lsac.org/node/3368",
+        "url": "http://www.stcl.edu/"
+    },
+    {
+        "id": "southern-california",
+        "name": "University of Southern California, Gould School of Law",
+        "city": "Los Angeles",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3369",
+        "url": "http://gould.usc.edu/"
+    },
+    {
+        "id": "southern-illinois-university",
+        "name": "Southern Illinois University Simmons Law School",
+        "city": "Carbondale",
+        "state": "IL",
+        "profileUrl": "https://www.lsac.org/node/3370",
+        "url": "https://law.siu.edu/"
+    },
+    {
+        "id": "southern-methodist-university",
+        "name": "SMU Dedman School of Law",
+        "city": "Dallas",
+        "state": "TX",
+        "profileUrl": "https://www.lsac.org/node/3365",
+        "url": "https://www.smu.edu/law"
+    },
+    {
+        "id": "southern-university",
+        "name": "Southern University Law Center",
+        "city": "Baton Rouge",
+        "state": "LA",
+        "profileUrl": "https://www.lsac.org/node/3371",
+        "url": "http://www.sulc.edu/"
+    },
+    {
+        "id": "southwestern-law-school",
+        "name": "Southwestern Law School",
+        "city": "Los Angeles",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3374",
+        "url": "https://www.swlaw.edu/"
+    },
+    {
+        "id": "st-john-s-university",
+        "name": "St. John’s University School of Law",
+        "city": "New York City",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3351",
+        "url": "http://www.law.stjohns.edu/"
+    },
+    {
+        "id": "st-mary-s-university",
+        "name": "St. Mary’s University School of Law",
+        "city": "San Antonio",
+        "state": "TX",
+        "profileUrl": "https://www.lsac.org/node/3356",
+        "url": "http://law.stmarytx.edu/"
+    },
+    {
+        "id": "st-thomas-university-miami",
+        "name": "St. Thomas University College of Law",
+        "city": "Miami",
+        "state": "FL",
+        "profileUrl": "https://www.lsac.org/node/3358",
+        "url": "http://www.stu.edu/law"
+    },
+    {
+        "id": "st-thomas-minneapolis",
+        "name": "University of St. Thomas School of Law—Minneapolis",
+        "city": "Minneapolis",
+        "state": "MN",
+        "profileUrl": "https://www.lsac.org/node/3357",
+        "url": "https://law.stthomas.edu"
+    },
+    {
+        "id": "stanford-university",
+        "name": "Stanford University Law School",
+        "city": "Stanford",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3375",
+        "url": "http://www.law.stanford.edu/"
+    },
+    {
+        "id": "stetson-university",
+        "name": "Stetson University College of Law",
+        "city": "Tampa",
+        "state": "FL",
+        "profileUrl": "https://www.lsac.org/node/3376",
+        "url": "http://www.law.stetson.edu/"
+    },
+    {
+        "id": "suffolk-university",
+        "name": "Suffolk University Law School",
+        "city": "Boston",
+        "state": "MA",
+        "profileUrl": "https://www.lsac.org/node/3377",
+        "url": "http://www.suffolk.edu/law"
+    },
+    {
+        "id": "syracuse-university",
+        "name": "Syracuse University College of Law",
+        "city": "Syracuse",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3378",
+        "url": "https://law.syracuse.edu/"
+    },
+    {
+        "id": "temple-university",
+        "name": "Temple University—James E. Beasley School of Law",
+        "city": "Philadelphia",
+        "state": "PA",
+        "profileUrl": "https://www.lsac.org/node/3379",
+        "url": "http://www.law.temple.edu/"
+    },
+    {
+        "id": "tennessee",
+        "name": "University of Tennessee College of Law",
+        "city": "Knoxville",
+        "state": "TN",
+        "profileUrl": "https://www.lsac.org/node/3380",
+        "url": "http://law.utk.edu/"
+    },
+    {
+        "id": "texas-a-m-university",
+        "name": "Texas A&M University School of Law",
+        "city": "Fort Worth",
+        "state": "TX",
+        "profileUrl": "https://www.lsac.org/node/3382",
+        "url": "http://law.tamu.edu/"
+    },
+    {
+        "id": "texas-southern-university",
+        "name": "Texas Southern University—Thurgood Marshall School of Law",
+        "city": "Houston",
+        "state": "TX",
+        "profileUrl": "https://www.lsac.org/node/3383",
+        "url": "http://www.tsulaw.edu/"
+    },
+    {
+        "id": "texas-tech-university",
+        "name": "Texas Tech University School of Law",
+        "city": "Lubbock",
+        "state": "TX",
+        "profileUrl": "https://www.lsac.org/node/3384",
+        "url": "http://www.depts.ttu.edu/law/"
+    },
+    {
+        "id": "texas",
+        "name": "The University of Texas School of Law",
+        "city": "Austin",
+        "state": "TX",
+        "profileUrl": "https://www.lsac.org/node/3381",
+        "url": "https://law.utexas.edu/"
+    },
+    {
+        "id": "the-ohio-state-university",
+        "name": "The Ohio State University Moritz College of Law",
+        "city": "Columbus",
+        "state": "OH",
+        "profileUrl": "https://www.lsac.org/node/3337",
+        "url": "http://moritzlaw.osu.edu/"
+    },
+    {
+        "id": "toledo",
+        "name": "The University of Toledo College of Law",
+        "city": "Toledo",
+        "state": "OH",
+        "profileUrl": "https://www.lsac.org/node/3392",
+        "url": "http://www.utoledo.edu/law/admissions"
+    },
+    {
+        "id": "touro-university",
+        "name": "Touro University—Jacob D. Fuchsberg Law Center",
+        "city": "Central Islip",
+        "state": "NY",
+        "profileUrl": "https://www.lsac.org/node/3393",
+        "url": "https://www.tourolaw.edu/"
+    },
+    {
+        "id": "tulane-university",
+        "name": "Tulane University Law School",
+        "city": "New Orleans",
+        "state": "LA",
+        "profileUrl": "https://www.lsac.org/node/3394",
+        "url": "http://www.law.tulane.edu/"
+    },
+    {
+        "id": "tulsa",
+        "name": "The University of Tulsa College of Law",
+        "city": "Tulsa",
+        "state": "OK",
+        "profileUrl": "https://www.lsac.org/node/3395",
+        "url": "https://utulsa.edu/academics/law/"
+    },
+    {
+        "id": "utah",
+        "name": "University of Utah S.J. Quinney College of Law",
+        "city": "Salt Lake City",
+        "state": "UT",
+        "profileUrl": "https://www.lsac.org/node/3396",
+        "url": "http://www.law.utah.edu/"
+    },
+    {
+        "id": "vanderbilt-university",
+        "name": "Vanderbilt Law School",
+        "city": "Nashville",
+        "state": "TN",
+        "profileUrl": "https://www.lsac.org/node/3397",
+        "url": "http://law.vanderbilt.edu/"
+    },
+    {
+        "id": "vermont-law-school",
+        "name": "Vermont Law and Graduate School",
+        "city": "South Royalton",
+        "state": "VT",
+        "profileUrl": "https://www.lsac.org/node/3398",
+        "url": "http://www.vermontlaw.edu/"
+    },
+    {
+        "id": "villanova-university",
+        "name": "Villanova University Charles Widger School of Law",
+        "city": "Philadelphia",
+        "state": "PA",
+        "profileUrl": "https://www.lsac.org/node/3399",
+        "url": "http://www1.villanova.edu/villanova/law.html"
+    },
+    {
+        "id": "virginia",
+        "name": "University of Virginia School of Law",
+        "city": "Charlottesville",
+        "state": "VA",
+        "profileUrl": "https://www.lsac.org/node/3400",
+        "url": "http://www.law.virginia.edu"
+    },
+    {
+        "id": "wake-forest-university",
+        "name": "Wake Forest University School of Law",
+        "city": "Winston-Salem",
+        "state": "NC",
+        "profileUrl": "https://www.lsac.org/node/3401",
+        "url": "https://law.wfu.edu/"
+    },
+    {
+        "id": "washburn-university",
+        "name": "Washburn University School of Law",
+        "city": "Topeka",
+        "state": "KS",
+        "profileUrl": "https://www.lsac.org/node/3402",
+        "url": "http://washburnlaw.edu/"
+    },
+    {
+        "id": "washington-and-lee-university",
+        "name": "Washington and Lee University School of Law",
+        "city": "Lexington",
+        "state": "VA",
+        "profileUrl": "https://www.lsac.org/node/3404",
+        "url": "https://law.wlu.edu/"
+    },
+    {
+        "id": "washington-university-st-louis",
+        "name": "Washington University School of Law",
+        "city": "St. Louis",
+        "state": "MO",
+        "profileUrl": "https://www.lsac.org/node/3405",
+        "url": "http://apply.law.wustl.edu/"
+    },
+    {
+        "id": "washington",
+        "name": "University of Washington School of Law",
+        "city": "Seattle",
+        "state": "WA",
+        "profileUrl": "https://www.lsac.org/node/3403",
+        "url": "http://www.law.uw.edu/"
+    },
+    {
+        "id": "wayne-state-university",
+        "name": "Wayne State University Law School",
+        "city": "Detroit",
+        "state": "MI",
+        "profileUrl": "https://www.lsac.org/node/3406",
+        "url": "http://law.wayne.edu/"
+    },
+    {
+        "id": "west-virginia-university",
+        "name": "West Virginia University College of Law",
+        "city": "Morgantown",
+        "state": "WV",
+        "profileUrl": "https://www.lsac.org/node/3407",
+        "url": "http://law.wvu.edu/"
+    },
+    {
+        "id": "western-new-england-university",
+        "name": "Western New England University School of Law",
+        "city": "Springfield",
+        "state": "MA",
+        "profileUrl": "https://www.lsac.org/node/3409",
+        "url": "https://www1.wne.edu/law/?wr=1"
+    },
+    {
+        "id": "western-state-westcliff-university",
+        "name": "Western State College of Law at Westcliff University",
+        "city": "Irvine",
+        "state": "CA",
+        "profileUrl": "https://www.lsac.org/node/3410",
+        "url": "https://wsulaw.edu/"
+    },
+    {
+        "id": "widener-university-commonwealth-law-school",
+        "name": "Widener University Commonwealth Law School",
+        "city": "Harrisburg",
+        "state": "PA",
+        "profileUrl": "https://www.lsac.org/node/3411",
+        "url": "http://commonwealthlaw.widener.edu/"
+    },
+    {
+        "id": "widener-university-delaware-law-school",
+        "name": "Widener University Delaware Law School",
+        "city": "Wilmington",
+        "state": "DE",
+        "profileUrl": "https://www.lsac.org/node/3412",
+        "url": "http://delawarelaw.widener.edu/"
+    },
+    {
+        "id": "willamette-university",
+        "name": "Willamette University College of Law",
+        "city": "Salem",
+        "state": "OR",
+        "profileUrl": "https://www.lsac.org/node/3413",
+        "url": "http://www.willamette.edu/law"
+    },
+    {
+        "id": "william-mary",
+        "name": "William & Mary Law School",
+        "city": "Williamsburg",
+        "state": "VA",
+        "profileUrl": "https://www.lsac.org/node/3414",
+        "url": "http://law.wm.edu/"
+    },
+    {
+        "id": "wilmington-university-school-of-law",
+        "name": "Wilmington University Farnan School of Law",
+        "city": "Wilmington",
+        "state": "DE",
+        "profileUrl": "https://www.lsac.org/node/5541",
+        "url": "https://law.wilmu.edu/"
+    },
+    {
+        "id": "wisconsin",
+        "name": "University of Wisconsin Law School",
+        "city": "Madison",
+        "state": "WI",
+        "profileUrl": "https://www.lsac.org/node/3415",
+        "url": "http://www.law.wisc.edu/"
+    },
+    {
+        "id": "wyoming",
+        "name": "University of Wyoming College of Law",
+        "city": "Laramie",
+        "state": "WY",
+        "profileUrl": "https://www.lsac.org/node/3416",
+        "url": "http://www.uwyo.edu/law"
+    },
+    {
+        "id": "yale-university",
+        "name": "Yale Law School",
+        "city": "New Haven",
+        "state": "CT",
+        "profileUrl": "https://www.lsac.org/node/3417",
+        "url": "http://law.yale.edu/"
+    }
+]
