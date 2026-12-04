@@ -69,3 +69,40 @@ test('invalid school details return errors and the school is not saved', async (
   assert.match(page, /Enter an admissions link/);
   assert.equal(fs.existsSync(dataFile), false);
 });
+
+test('application status and notes stay saved after the details page reloads', async (t) => {
+  const { url, dataFile } = await startTestApp(t);
+  const reopenedPage = await fetch(`${url}/schools/emory/application`, {
+    method: 'POST',
+    body: new URLSearchParams({ status: 'Applied', notes: 'Request transcript next week.' })
+  });
+
+  assert.equal(reopenedPage.status, 200);
+  assert.equal(new URL(reopenedPage.url).pathname, '/schools/emory');
+  const page = await reopenedPage.text();
+  assert.match(page, /value="Applied" selected/);
+  assert.match(page, /Request transcript next week/);
+
+  const saved = createSchoolDirectory(dataFile).findSchool('emory');
+  assert.equal(saved.status, 'Applied');
+  assert.equal(saved.notes, 'Request transcript next week.');
+});
+
+test('invalid application updates leave the saved status and notes intact', async (t) => {
+  const { url, dataFile } = await startTestApp(t);
+  const directory = createSchoolDirectory(dataFile);
+  directory.updateApplication('emory', { status: 'Applied', notes: 'Keep this note.' });
+
+  const response = await fetch(`${url}/schools/emory/application`, {
+    method: 'POST',
+    body: new URLSearchParams({ status: 'Unknown', notes: 'x'.repeat(2001) })
+  });
+
+  assert.equal(response.status, 400);
+  const page = await response.text();
+  assert.match(page, /Choose a valid application status/);
+  assert.match(page, /up to 2,000 characters/);
+  const saved = directory.findSchool('emory');
+  assert.equal(saved.status, 'Applied');
+  assert.equal(saved.notes, 'Keep this note.');
+});
