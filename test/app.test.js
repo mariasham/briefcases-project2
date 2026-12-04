@@ -1,28 +1,71 @@
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const test = require('node:test');
-const app = require('../index');
-const { searchSchools } = require('../src/school-directory');
+const { createApp } = require('../index');
+const { createSchoolDirectory } = require('../src/school-directory');
 
-test('search handles blank searches, partial names, capitalization, and no matches', () => {
-  assert.equal(searchSchools('  ').length, 5);
-  assert.deepEqual(searchSchools(' eMoRy ').map((school) => school.id), ['emory']);
-  assert.deepEqual(searchSchools('no matching school'), []);
+async function startTestApp(t) {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'briefcases-'));
+  const dataFile = path.join(folder, 'schools.json');
+  const server = createApp(dataFile).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(async () => {
+    await new Promise((resolve) => server.close(resolve));
+    fs.rmSync(folder, { recursive: true, force: true });
+  });
+  return { url: `http://127.0.0.1:${server.address().port}`, dataFile };
+}
+
+test('the directory supports case-insensitive search and an empty result', async (t) => {
+  const { url } = await startTestApp(t);
+  const response = await fetch(`${url}/?q=%20eMoRy%20`);
+  assert.equal(response.status, 200);
+  const page = await response.text();
+  assert.match(page, /Emory University School of Law/);
+  assert.doesNotMatch(page, /Harvard Law School/);
+  const empty = await fetch(`${url}/?q=not-a-law-school`);
+  assert.match(await empty.text(), /No schools match your search/);
 });
 
-test('the directory renders schools and filters them using the search form', async (t) => {
-  const server = app.listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  t.after(() => new Promise((resolve) => server.close(resolve)));
+test('school details include admissions and unknown schools return 404', async (t) => {
+  const { url } = await startTestApp(t);
+  const details = await fetch(`${url}/schools/emory`);
+  assert.equal(details.status, 200);
+  assert.match(await details.text(), /https:\/\/law\.emory\.edu\/admission\/juris-doctor-jd\//);
+  const missing = await fetch(`${url}/schools/unknown`);
+  assert.equal(missing.status, 404);
+  await missing.text();
+});
 
-  const url = `http://127.0.0.1:${server.address().port}`;
-  const directory = await fetch(url);
+test('a valid school immediately appears in the directory and stays saved', async (t) => {
+  const { url, dataFile } = await startTestApp(t);
+  const directory = await fetch(`${url}/schools`, {
+    method: 'POST',
+    body: new URLSearchParams({
+      name: 'Example School of Law', city: 'Atlanta', state: 'ga', url: 'https://example.edu/admissions'
+    })
+  });
   assert.equal(directory.status, 200);
-  assert.match(await directory.text(), /Emory University School of Law/);
+  assert.equal(new URL(directory.url).pathname, '/');
+  assert.match(await directory.text(), /Example School of Law/);
+  const reopenedDirectory = createSchoolDirectory(dataFile);
+  assert.equal(reopenedDirectory.searchSchools('Example')[0].state, 'GA');
+});
 
-  const results = await fetch(`${url}/?q=harvard`);
-  const page = await results.text();
-  assert.equal(results.status, 200);
-  assert.match(page, /Harvard Law School/);
-  assert.doesNotMatch(page, /Emory University School of Law/);
+test('invalid school details return errors and the school is not saved', async (t) => {
+  const { url, dataFile } = await startTestApp(t);
+  const response = await fetch(`${url}/schools`, {
+    method: 'POST',
+    body: new URLSearchParams({
+      name: 'Invalid School', city: 'Atlanta', state: 'XX', url: 'javascript:alert(1)'
+    })
+  });
+  assert.equal(response.status, 400);
+  const page = await response.text();
+  assert.match(page, /valid two-letter state code/);
+  assert.match(page, /Enter an admissions link/);
+  assert.equal(fs.existsSync(dataFile), false);
 });

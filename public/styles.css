@@ -14,3 +14,7 @@ button { background: #591d2b; color: #fff; cursor: pointer; }
 .school-list li { padding: 1.25rem; border: 1px solid #e1d5c8; border-radius: .5rem; background: #fff; }
 .school-list h2 { margin: 0; font: bold 1.2rem Georgia, serif; }
 .school-list p { margin: .4rem 0 0; color: #62514a; }
+main a { color: #591d2b; }
+.school-form { display: grid; gap: .5rem; max-width: 28rem; }
+.school-form input { width: 100%; margin-bottom: .5rem; }
+.form-errors { color: #8a2335; }

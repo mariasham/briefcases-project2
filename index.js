@@ -1,23 +1,48 @@
 const express = require('express');
 const path = require('node:path');
-const { searchSchools } = require('./src/school-directory');
+const { createSchoolDirectory } = require('./src/school-directory');
 
-const app = express();
+/** Creates the Express app with an optional data file for isolated tests. */
+function createApp(dataFile = process.env.BRIEFCASES_DATA_FILE || path.join(__dirname, 'data', 'schools.json')) {
+  const app = express();
+  const directory = createSchoolDirectory(dataFile);
 
-app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
-app.use(express.static(path.join(__dirname, 'public')));
+  app.set('view engine', 'ejs');
+  app.set('views', path.join(__dirname, 'views'));
+  app.use(express.static(path.join(__dirname, 'public')));
+  app.use(express.urlencoded({ extended: false }));
 
-app.get('/', (request, response) => {
-  const query = typeof request.query.q === 'string' ? request.query.q : '';
-  response.render('directory', { query, schools: searchSchools(query) });
-});
+  app.get('/', (request, response) => {
+    const query = typeof request.query.q === 'string' ? request.query.q : '';
+    response.render('directory', { query, schools: directory.searchSchools(query) });
+  });
+
+  app.get('/schools/new', (request, response) => {
+    response.render('new-school', { school: {}, errors: [] });
+  });
+
+  app.post('/schools', (request, response) => {
+    const { school, errors } = directory.addSchool(request.body || {});
+    if (errors.length) {
+      return response.status(400).render('new-school', { school, errors });
+    }
+    response.redirect(303, '/');
+  });
+
+  app.get('/schools/:id', (request, response) => {
+    const school = directory.findSchool(request.params.id);
+    if (!school) return response.status(404).send('School not found.');
+    response.render('school-details', { school });
+  });
+
+  return app;
+}
 
 if (require.main === module) {
   const port = process.env.PORT || 3000;
-  app.listen(port, () => {
+  createApp().listen(port, () => {
     console.log(`Briefcases is listening on port ${port}`);
   });
 }
 
-module.exports = app;
+module.exports = { createApp };

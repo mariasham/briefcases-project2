@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add a School | Briefcases</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header"><a href="/">Briefcases</a></header>
+  <main>
+    <h1>Add a School</h1>
+    <% if (errors.length) { %>
+      <ul class="form-errors" role="alert">
+        <% for (const error of errors) { %><li><%= error %></li><% } %>
+      </ul>
+    <% } %>
+    <form class="school-form" action="/schools" method="post">
+      <label for="name">School name</label>
+      <input id="name" name="name" value="<%= school.name ?? '' %>" required maxlength="150">
+      <label for="city">City</label>
+      <input id="city" name="city" value="<%= school.city ?? '' %>" required maxlength="100">
+      <label for="state">State abbreviation</label>
+      <input id="state" name="state" value="<%= school.state ?? '' %>" required maxlength="2" placeholder="GA">
+      <label for="url">Official admissions URL</label>
+      <input id="url" name="url" type="url" value="<%= school.url ?? '' %>" required>
+      <div><button type="submit">Save school</button> <a href="/">Cancel</a></div>
+    </form>
+  </main>
+</body>
+</html>
