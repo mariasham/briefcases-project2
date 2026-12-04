@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Law Schools by State | Briefcases</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/">Briefcases</a>
+    <nav aria-label="Main navigation">
+      <a href="/favorites">Favorites</a>
+      <a href="/map" aria-current="page">Map</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Law Schools by State</h1>
+    <p>Select a state to see its law schools. Burgundy markers show where the directory has listings.</p>
+
+    <form action="/map#state-results" method="get">
+      <label for="state">Choose a state</label>
+      <div class="search-row">
+        <select id="state" name="state" required>
+          <option value="">Select a state</option>
+          <% for (const state of states) { %>
+            <option value="<%= state.code %>" <%= selectedState?.code === state.code ? 'selected' : '' %>><%= state.name %></option>
+          <% } %>
+        </select>
+        <button type="submit">Show schools</button>
+      </div>
+    </form>
+
+    <div class="state-map">
+      <svg viewBox="0 0 975 610" aria-label="Interactive map of the United States">
+        <% for (const state of states) { %>
+          <a href="/map?state=<%= state.code %>#state-results" aria-label="<%= state.name %>">
+            <title><%= state.name %> (<%= state.count %> listed)</title>
+            <path class="<%= selectedState?.code === state.code ? 'selected-state' : '' %>" d="<%= state.outline %>"></path>
+          </a>
+        <% } %>
+
+        <% for (const state of states.filter((entry) => entry.count > 0)) { %>
+          <a href="/map?state=<%= state.code %>#state-results" aria-label="View schools in <%= state.name %>">
+            <title>View schools in <%= state.name %></title>
+            <circle cx="<%= state.x %>" cy="<%= state.y %>" r="7"></circle>
+          </a>
+        <% } %>
+      </svg>
+    </div>
+
+    <section id="state-results" aria-labelledby="state-heading">
+      <% if (selectedState) { %>
+        <h2 id="state-heading">Law schools in <%= selectedState.name %></h2>
+        <% if (schools.length === 0) { %>
+          <p>No schools are listed for this state yet. <a href="/schools/new">Add a school</a>.</p>
+        <% } else { %>
+          <ul class="school-list">
+            <% for (const school of schools) { %>
+              <li>
+                <h3><a href="/schools/<%= school.id %>"><%= school.name %></a></h3>
+                <p><%= school.city %>, <%= school.state %></p>
+              </li>
+            <% } %>
+          </ul>
+        <% } %>
+      <% } else { %>
+        <h2 id="state-heading">State results</h2>
+        <p>Choose a state to see its listings.</p>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

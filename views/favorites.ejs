@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Favorites | Briefcases</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/">Briefcases</a>
+    <nav aria-label="Main navigation"><a href="/favorites" aria-current="page">Favorites</a>
+    <a href="/map">Map</a></nav>
+  </header>
+
+  <main>
+    <h1>Favorites</h1>
+
+    <section aria-labelledby="favorite-schools">
+      <h2 id="favorite-schools">Favorite Schools</h2>
+      <% if (favoriteSchools.length === 0) { %>
+        <p>No favorite schools yet.</p>
+      <% } else { %>
+        <ul class="school-list">
+          <% for (const school of favoriteSchools) { %>
+            <li>
+              <h3><a href="/schools/<%= school.id %>"><%= school.name %></a></h3>
+              <p><%= school.city %>, <%= school.state %></p>
+            </li>
+          <% } %>
+        </ul>
+      <% } %>
+    </section>
+
+    <section aria-labelledby="favorite-applications">
+      <h2 id="favorite-applications">Favorite Applications</h2>
+      <% if (favoriteApplications.length === 0) { %>
+        <p>No favorite applications yet.</p>
+      <% } else { %>
+        <ul class="school-list">
+          <% for (const school of favoriteApplications) { %>
+            <li>
+              <h3><a href="/schools/<%= school.id %>"><%= school.name %></a></h3>
+              <p><strong>Status:</strong> <%= school.status ?? 'Planned' %></p>
+            </li>
+          <% } %>
+        </ul>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

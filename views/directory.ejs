@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Law School Directory | Briefcases</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/">Briefcases</a>
+    <nav aria-label="Main navigation"><a href="/favorites">Favorites</a>
+    <a href="/map">Map</a></nav>
+  </header>
+    <main>
+    <h1>Law School Directory</h1><p><a href="/schools/new">Add a school</a></p>
+    <form action="/" method="get">
+      <label for="school-search">Search by school name</label>
+      <div class="search-row">
+        <input id="school-search" name="q" type="search" value="<%= query %>" placeholder="Try Emory or Harvard">
+        <button type="submit">Search</button>
+        <% if (query) { %><a href="/">Clear</a><% } %>
+      </div>
+    </form>
+    <% if (schools.length === 0) { %>
+      <p>No schools match your search.</p>
+    <% } else { %>
+      <ul class="school-list">
+        <% for (const school of schools) { %>
+          <li>
+            <h2><a href="/schools/<%= school.id %>"><%= school.name %></a></h2>
+            <p><%= school.city %>, <%= school.state %></p>
+          </li>
+        <% } %>
+      </ul>
+    <% } %>
+  </main>
+</body>
+</html>
+

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    <%= school.name %> | Briefcases
+  </title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="/">Briefcases</a>
+    <nav aria-label="Main navigation"><a href="/favorites">Favorites</a>
+    <a href="/map">Map</a></nav>
+  </header>
+    <main>
+    <p><a href="/">Back to directory</a></p>
+    <h1>
+      <%= school.name %>
+    </h1>
+    <p>
+      <%= school.city %>, <%= school.state %>
+    </p>
+    <p><a href="<%= school.url %>">Visit the admissions website</a></p>
+        <div class="favorite-actions">
+      <form action="/schools/<%= school.id %>/favorites/school" method="post">
+        <button type="submit" name="saved" value="<%= !school.favoriteSchool %>">
+          <%= school.favoriteSchool ? 'Unfavorite school' : 'Favorite school' %>
+        </button>
+      </form>
+
+      <form action="/schools/<%= school.id %>/favorites/application" method="post">
+        <button type="submit" name="saved" value="<%= !school.favoriteApplication %>">
+          <%= school.favoriteApplication ? 'Unfavorite application' : 'Favorite application' %>
+        </button>
+      </form>
+    </div>
+    <section aria-labelledby="application-heading">
+      <h2 id="application-heading">My Application</h2>
+      <% if (errors.length) { %>
+        <ul class="form-errors" role="alert">
+          <% for (const error of errors) { %>
+            <li>
+              <%= error %>
+            </li>
+            <% } %>
+        </ul>
+        <% } %>
+
+          <form class="school-form" action="/schools/<%= school.id %>/application" method="post">
+            <label for="status">Application status</label>
+            <select id="status" name="status">
+              <% for (const status of applicationStatuses) { %>
+                <option value="<%= status %>" <%=status===(school.status ?? 'Planned' ) ? 'selected' : '' %>><%= status
+                    %>
+                </option>
+                <% } %>
+            </select>
+
+            <label for="notes">Application notes</label>
+            <textarea id="notes" name="notes" rows="5" maxlength="2000"><%= school.notes ?? '' %></textarea>
+
+            <div><button type="submit">Save application</button></div>
+          </form>
+    </section>
+  </main>
+</body>
+
+</html>
