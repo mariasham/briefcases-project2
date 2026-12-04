@@ -1,0 +1,14 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="/">Brief<span>cases</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/" <%- active === 'directory' ? 'aria-current="page"' : '' %>>Explore</a>
+      <a href="/applications" <%- active === 'applications' ? 'aria-current="page"' : '' %>>Applications</a>
+      <a href="/favorites" <%- active === 'favorites' ? 'aria-current="page"' : '' %>>Favorites</a>
+      <a href="/map" <%- active === 'map' ? 'aria-current="page"' : '' %>>Map</a>
+    </nav>
+    <a class="button button-outline header-add" href="/schools/new">
+      <span aria-hidden="true">+</span> Add a school
+    </a>
+  </div>
+</header>

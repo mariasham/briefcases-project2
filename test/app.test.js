@@ -166,3 +166,40 @@ test('a state without school listings shows an empty result', async (t) => {
   assert.match(page, /Law schools in Alaska/);
   assert.match(page, /No schools are listed for this state yet/);
 });
+
+test('the national catalog preserves an older saved application and filters by state', async (t) => {
+  const { url, dataFile } = await startTestApp(t);
+  fs.writeFileSync(dataFile, JSON.stringify([{
+    id: 'emory', name: 'Emory University School of Law', city: 'Atlanta', state: 'GA',
+    status: 'Applied', notes: 'Send transcript'
+  }]));
+
+  const directory = createSchoolDirectory(dataFile);
+  const schools = directory.searchSchools();
+  assert.equal(schools.length, 196);
+  assert.equal(new Set(schools.map((school) => school.id)).size, schools.length);
+  assert.equal(directory.findSchool('emory').notes, 'Send transcript');
+  assert.match(directory.findSchool('emory').url, /^https:/);
+
+  const filtered = await fetch(url + '/?state=HI');
+  assert.equal(filtered.status, 200);
+  const html = await filtered.text();
+  assert.match(html, /Honolulu, HI/);
+  assert.doesNotMatch(html, /Atlanta, GA/);
+  const secondPage = await fetch(url + '/?page=2');
+  assert.match(await secondPage.text(), /Page 2 of 9/);
+});
+
+test('the application dashboard filters saved notes and statuses', async (t) => {
+  const { url, dataFile } = await startTestApp(t);
+  const directory = createSchoolDirectory(dataFile);
+  directory.updateApplication('emory', { status: 'Applied', notes: 'Request transcript' });
+  directory.updateApplication('harvard', { status: 'Waitlisted', notes: 'Check deadline' });
+
+  const response = await fetch(url + '/applications?status=Applied');
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Emory University School of Law/);
+  assert.match(html, /Request transcript/);
+  assert.doesNotMatch(html, /Harvard Law School/);
+});

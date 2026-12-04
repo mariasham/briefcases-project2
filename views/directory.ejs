@@ -7,34 +7,94 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <a href="/">Briefcases</a>
-    <nav aria-label="Main navigation"><a href="/favorites">Favorites</a>
-    <a href="/map">Map</a></nav>
-  </header>
-    <main>
-    <h1>Law School Directory</h1><p><a href="/schools/new">Add a school</a></p>
-    <form action="/" method="get">
-      <label for="school-search">Search by school name</label>
-      <div class="search-row">
-        <input id="school-search" name="q" type="search" value="<%= query %>" placeholder="Try Emory or Harvard">
-        <button type="submit">Search</button>
-        <% if (query) { %><a href="/">Clear</a><% } %>
+  <%- include('partials/header', { active: 'directory' }) %>
+
+  <main>
+    <section class="directory-hero" aria-labelledby="directory-title">
+      <div>
+        <h1 id="directory-title">Law School Directory</h1>
+        <p>Explore J.D. programs by name, city, or state.</p>
       </div>
-    </form>
-    <% if (schools.length === 0) { %>
-      <p>No schools match your search.</p>
-    <% } else { %>
-      <ul class="school-list">
-        <% for (const school of schools) { %>
-          <li>
-            <h2><a href="/schools/<%= school.id %>"><%= school.name %></a></h2>
-            <p><%= school.city %>, <%= school.state %></p>
-          </li>
-        <% } %>
-      </ul>
+      <div class="directory-total">
+        <strong><%= total %></strong>
+        <span>schools in the directory</span>
+      </div>
+    </section>
+
+    <nav class="quick-actions" aria-label="Directory shortcuts">
+      <a href="/map">
+        <strong>Explore the map</strong><span>Browse schools by state</span><b aria-hidden="true"></b>
+      </a>
+      <a href="/applications">
+        <strong>My applications</strong><span>Review your statuses and notes</span><b aria-hidden="true"></b>
+      </a>
+      <a href="/favorites">
+        <strong>Saved favorites</strong><span>Revisit schools and applications</span><b aria-hidden="true"></b>
+      </a>
+    </nav>
+
+    <% if (added) { %>
+      <p class="notice" role="status">
+        <strong>School added.</strong>
+        <a href="/schools/<%= added.id %>"><%= added.name %></a> is now in your directory.
+      </p>
     <% } %>
+
+    <section id="results" aria-labelledby="results-heading">
+      <div class="section-heading">
+        <h2 id="results-heading">Explore schools</h2>
+        <p><%= matchCount %> <%= matchCount === 1 ? 'result' : 'results' %></p>
+      </div>
+
+      <form class="directory-filters" action="/#results" method="get">
+        <div>
+          <label for="school-search">Search</label>
+          <input id="school-search" name="q" type="search" value="<%= query %>" placeholder="School name or city">
+        </div>
+        <div>
+          <label for="state">State or territory</label>
+          <select id="state" name="state">
+            <option value="">All locations</option>
+            <% for (const option of stateOptions) { %>
+              <option value="<%= option %>" <%= state === option ? 'selected' : '' %>><%= option %></option>
+            <% } %>
+          </select>
+        </div>
+        <div>
+          <label for="sort">Sort by</label>
+          <select id="sort" name="sort">
+            <option value="az" <%= sort === 'az' ? 'selected' : '' %>>Name A–Z</option>
+            <option value="za" <%= sort === 'za' ? 'selected' : '' %>>Name Z–A</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="submit">Search</button>
+          <% if (query || state || sort !== 'az') { %><a href="/#results">Clear</a><% } %>
+        </div>
+      </form>
+
+      <% if (schools.length === 0) { %>
+        <p class="empty-state">No schools match your search.</p>
+      <% } else { %>
+        <ul class="school-list">
+          <% for (const school of schools) { %>
+            <li>
+              <p class="school-location"><%= school.city %>, <%= school.state %></p>
+              <h3><a href="/schools/<%= school.id %>"><%= school.name %></a></h3>
+              <% if (school.status) { %><span class="status-badge"><%= school.status %></span><% } %>
+            </li>
+          <% } %>
+        </ul>
+
+        <% if (pageCount > 1) { %>
+          <nav class="pagination" aria-label="Directory pages">
+            <% if (previous) { %><a class="button button-outline" href="<%= previous %>">Previous</a><% } %>
+            <span>Page <%= page %> of <%= pageCount %></span>
+            <% if (next) { %><a class="button button-outline" href="<%= next %>">Next</a><% } %>
+          </nav>
+        <% } %>
+      <% } %>
+    </section>
   </main>
 </body>
 </html>
-

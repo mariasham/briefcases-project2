@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="site-header"><a href="/">Briefcases</a></header>
+  <%- include('partials/header', { active: '' }) %>
   <main>
     <h1>Add a School</h1>
     <% if (errors.length) { %>

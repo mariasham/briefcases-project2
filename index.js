@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('node:path');
 const { createSchoolDirectory, applicationStatuses } = require('./src/school-directory');
+const { directoryPage } = require('./src/directory-page');
 const { buildStateMap } = require('./src/state-map');
 
 /** Creates the Express app with an optional data file for isolated tests. */
@@ -14,8 +15,7 @@ function createApp(dataFile = process.env.BRIEFCASES_DATA_FILE || path.join(__di
   app.use(express.urlencoded({ extended: false }));
 
   app.get('/', (request, response) => {
-    const query = typeof request.query.q === 'string' ? request.query.q : '';
-    response.render('directory', { query, schools: directory.searchSchools(query) });
+    response.render('directory', directoryPage(directory.searchSchools(), request.query));
   });
 
   app.get('/schools/new', (request, response) => {
@@ -27,7 +27,7 @@ function createApp(dataFile = process.env.BRIEFCASES_DATA_FILE || path.join(__di
     if (errors.length) {
       return response.status(400).render('new-school', { school, errors });
     }
-    response.redirect(303, '/');
+    response.redirect(303, '/?added=' + encodeURIComponent(school.id));
   });
   app.get('/schools/:id', (request, response) => {
     const school = directory.findSchool(request.params.id);
@@ -46,7 +46,7 @@ function createApp(dataFile = process.env.BRIEFCASES_DATA_FILE || path.join(__di
     response.redirect(303, `/schools/${school.id}`);
   });
 
-    app.get('/favorites', (request, response) => {
+  app.get('/favorites', (request, response) => {
     response.render('favorites', directory.listFavorites());
   });
 
@@ -62,7 +62,12 @@ function createApp(dataFile = process.env.BRIEFCASES_DATA_FILE || path.join(__di
     response.redirect(303, `/schools/${result.school.id}`);
   });
 
-    app.get('/map', (request, response) => {
+  app.get('/applications', (request, response) => {
+    const status = applicationStatuses.includes(request.query.status) ? request.query.status : '';
+    response.render('applications', { ...directory.listApplications(status), applicationStatuses });
+  });
+
+  app.get('/map', (request, response) => {
     response.render('state-map', buildStateMap(directory.searchSchools(), request.query.state));
   });
   return app;

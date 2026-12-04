@@ -3,50 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Favorites | Briefcases</title>
+  <title>Saved Favorites | Briefcases</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <a href="/">Briefcases</a>
-    <nav aria-label="Main navigation"><a href="/favorites" aria-current="page">Favorites</a>
-    <a href="/map">Map</a></nav>
-  </header>
+  <%- include('partials/header', { active: 'favorites' }) %>
 
   <main>
-    <h1>Favorites</h1>
+    <header class="page-intro">
+      <h1>Saved Favorites</h1>
+      <p>Revisit schools and keep your applications within reach.</p>
+    </header>
 
-    <section aria-labelledby="favorite-schools">
-      <h2 id="favorite-schools">Favorite Schools</h2>
-      <% if (favoriteSchools.length === 0) { %>
-        <p>No favorite schools yet.</p>
-      <% } else { %>
-        <ul class="school-list">
-          <% for (const school of favoriteSchools) { %>
-            <li>
-              <h3><a href="/schools/<%= school.id %>"><%= school.name %></a></h3>
-              <p><%= school.city %>, <%= school.state %></p>
-            </li>
-          <% } %>
-        </ul>
-      <% } %>
-    </section>
+    <div class="favorites-layout">
+      <section class="map-results" aria-labelledby="favorite-schools">
+        <h2 id="favorite-schools">Favorite Schools</h2>
+        <% if (favoriteSchools.length === 0) { %>
+          <p>No favorite schools yet.</p>
+          <a class="button button-outline" href="/">Explore schools</a>
+        <% } else { %>
+          <ul class="result-rows">
+            <% for (const school of favoriteSchools) { %>
+              <li>
+                <div>
+                  <h3><%= school.name %></h3>
+                  <p><%= school.city.toUpperCase().endsWith(', ' + school.state) ? school.city : school.city + ', ' + school.state %></p>
+                </div>
+                <a class="button button-outline" href="/schools/<%= school.id %>"
+                  aria-label="View <%= school.name %>">View school</a>
+              </li>
+            <% } %>
+          </ul>
+        <% } %>
+      </section>
 
-    <section aria-labelledby="favorite-applications">
-      <h2 id="favorite-applications">Favorite Applications</h2>
-      <% if (favoriteApplications.length === 0) { %>
-        <p>No favorite applications yet.</p>
-      <% } else { %>
-        <ul class="school-list">
-          <% for (const school of favoriteApplications) { %>
-            <li>
-              <h3><a href="/schools/<%= school.id %>"><%= school.name %></a></h3>
-              <p><strong>Status:</strong> <%= school.status ?? 'Planned' %></p>
-            </li>
-          <% } %>
-        </ul>
-      <% } %>
-    </section>
+      <section class="map-results" aria-labelledby="favorite-applications">
+        <h2 id="favorite-applications">Favorite Applications</h2>
+        <% if (favoriteApplications.length === 0) { %>
+          <p>No favorite applications yet.</p>
+          <a class="button button-outline" href="/applications">My applications</a>
+        <% } else { %>
+          <ul class="result-rows">
+            <% for (const school of favoriteApplications) { %>
+              <li>
+                <div>
+                  <h3><%= school.name %></h3>
+                  <p class="status-badge"><strong>Status:</strong> <%= school.status ?? 'Planned' %></p>
+                </div>
+                <a class="button button-outline" href="/schools/<%= school.id %>#application-heading"
+                  aria-label="View progress for <%= school.name %>">View progress</a>
+              </li>
+            <% } %>
+          </ul>
+        <% } %>
+      </section>
+    </div>
   </main>
 </body>
 </html>
