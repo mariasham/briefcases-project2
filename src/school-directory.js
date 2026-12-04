@@ -15,6 +15,7 @@ const stateCodes = new Set(
 );
 
 /** Creates a school directory backed by the given JSON file. */
+const applicationStatuses = ['Planned', 'Applied', 'Accepted', 'Rejected', 'Waitlisted'];
 function createSchoolDirectory(dataFile) {
   function readSchools() {
     try {
@@ -57,15 +58,43 @@ function createSchoolDirectory(dataFile) {
     if (errors.length) return { school, errors };
 
     school.id = randomUUID();
-    const schools = [...readSchools(), school];
+    writeSchools([...readSchools(), school]);
+    return { school, errors };
+  }
+
+  /** Writes the complete directory after a successful validation. */
+  function writeSchools(schools) {
     fs.mkdirSync(path.dirname(dataFile), { recursive: true });
     const temporaryFile = `${dataFile}.tmp`;
     fs.writeFileSync(temporaryFile, JSON.stringify(schools, null, 2));
     fs.renameSync(temporaryFile, dataFile);
-    return { school, errors };
   }
 
-  return { searchSchools, findSchool, addSchool };
+  /** Saves an application's status and notes for an existing school. */
+  function updateApplication(id, input) {
+    const schools = readSchools();
+    const index = schools.findIndex((school) => school.id === id);
+    if (index === -1) return undefined;
+
+    const school = schools[index];
+    const { status, notes } = input;
+    const errors = [];
+
+    if (!applicationStatuses.includes(status)) {
+      errors.push('Choose a valid application status.');
+    }
+    if (typeof notes !== 'string' || notes.length > 2000) {
+      errors.push('Enter application notes of up to 2,000 characters.');
+    }
+    if (errors.length) return { school, errors };
+
+    const updatedSchool = { ...school, status, notes };
+    schools[index] = updatedSchool;
+    writeSchools(schools);
+    return { school: updatedSchool, errors };
+  }
+
+  return { searchSchools, findSchool, addSchool, updateApplication };
 }
 
-module.exports = { createSchoolDirectory };
+module.exports = { createSchoolDirectory, applicationStatuses };

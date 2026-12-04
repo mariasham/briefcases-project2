@@ -1,6 +1,6 @@
 const express = require('express');
 const path = require('node:path');
-const { createSchoolDirectory } = require('./src/school-directory');
+const { createSchoolDirectory, applicationStatuses } = require('./src/school-directory');
 
 /** Creates the Express app with an optional data file for isolated tests. */
 function createApp(dataFile = process.env.BRIEFCASES_DATA_FILE || path.join(__dirname, 'data', 'schools.json')) {
@@ -28,11 +28,21 @@ function createApp(dataFile = process.env.BRIEFCASES_DATA_FILE || path.join(__di
     }
     response.redirect(303, '/');
   });
-
   app.get('/schools/:id', (request, response) => {
     const school = directory.findSchool(request.params.id);
     if (!school) return response.status(404).send('School not found.');
-    response.render('school-details', { school });
+    response.render('school-details', { school, applicationStatuses, errors: [] });
+  });
+
+  app.post('/schools/:id/application', (request, response) => {
+    const result = directory.updateApplication(request.params.id, request.body || {});
+    if (!result) return response.status(404).send('School not found.');
+
+    const { school, errors } = result;
+    if (errors.length) {
+      return response.status(400).render('school-details', { school, applicationStatuses, errors });
+    }
+    response.redirect(303, `/schools/${school.id}`);
   });
 
   return app;
