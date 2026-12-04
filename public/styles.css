@@ -135,3 +135,20 @@ main a {
 .site-header nav a { font: 1rem system-ui, sans-serif; }
 .favorite-actions { margin: 1.25rem 0; }
 .school-list h3 { margin: 0; font: bold 1.2rem Georgia, serif; }
+
+.site-header nav { display: flex; gap: 1rem; }
+.search-row select {
+  padding: .65rem .8rem;
+  border: 1px solid #8b756d;
+  border-radius: .4rem;
+  background: #fff;
+  font: inherit;
+}
+
+.state-map { max-width: 48rem; margin: 1.25rem 0; }
+.state-map svg { display: block; width: 100%; height: auto; }
+.state-map path { fill: #e6d6c8; stroke: #fff; stroke-width: 1; }
+.state-map a:hover path, .state-map a:focus path { fill: #c8979f; }
+.state-map path.selected-state { fill: #ad6977; }
+.state-map circle { fill: #591d2b; stroke: #fff; stroke-width: 2; }
+.state-map a:hover circle, .state-map a:focus circle { stroke: #292322; }

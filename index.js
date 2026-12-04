@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('node:path');
 const { createSchoolDirectory, applicationStatuses } = require('./src/school-directory');
+const { buildStateMap } = require('./src/state-map');
 
 /** Creates the Express app with an optional data file for isolated tests. */
 function createApp(dataFile = process.env.BRIEFCASES_DATA_FILE || path.join(__dirname, 'data', 'schools.json')) {
@@ -59,6 +60,10 @@ function createApp(dataFile = process.env.BRIEFCASES_DATA_FILE || path.join(__di
     if (result.error === 'invalid') return response.status(400).send('Invalid favorite choice.');
     if (result.error === 'not-found') return response.status(404).send('School not found.');
     response.redirect(303, `/schools/${result.school.id}`);
+  });
+
+    app.get('/map', (request, response) => {
+    response.render('state-map', buildStateMap(directory.searchSchools(), request.query.state));
   });
   return app;
 }

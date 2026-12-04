@@ -140,3 +140,29 @@ test('school and application favorites save independently and show the current s
   await saveFavorite('application', 'false');
   assert.deepEqual(reopened.listFavorites().favoriteApplications, []);
 });
+
+test('the map includes all 50 states and filters the school directory', async (t) => {
+  const { buildStateMap } = require('../src/state-map');
+  const { url } = await startTestApp(t);
+  const map = buildStateMap([], 'hi');
+
+  assert.equal(map.states.length, 50);
+  assert.equal(map.selectedState.name, 'Hawaii');
+  assert.ok(map.states.every((state) => state.outline && Number.isFinite(state.x) && Number.isFinite(state.y)));
+
+  const response = await fetch(`${url}/map?state=GA`);
+  assert.equal(response.status, 200);
+  const page = await response.text();
+  assert.match(page, /Law schools in Georgia/);
+  assert.match(page, /Emory University School of Law/);
+  assert.doesNotMatch(page, /Harvard Law School/);
+});
+
+test('a state without school listings shows an empty result', async (t) => {
+  const { url } = await startTestApp(t);
+  const response = await fetch(`${url}/map?state=AK`);
+  assert.equal(response.status, 200);
+  const page = await response.text();
+  assert.match(page, /Law schools in Alaska/);
+  assert.match(page, /No schools are listed for this state yet/);
+});
