@@ -94,7 +94,32 @@ function createSchoolDirectory(dataFile) {
     return { school: updatedSchool, errors };
   }
 
-  return { searchSchools, findSchool, addSchool, updateApplication };
+    /** Returns the schools and applications marked as favorites. */
+  function listFavorites() {
+    const schools = readSchools();
+    return {
+      favoriteSchools: schools.filter((school) => school.favoriteSchool),
+      favoriteApplications: schools.filter((school) => school.favoriteApplication)
+    };
+  }
+
+  /** Saves one favorite preference for the specified school or application. */
+  function setFavorite(id, type, saved) {
+    if (!['school', 'application'].includes(type) || !['true', 'false'].includes(saved)) {
+      return { error: 'invalid' };
+    }
+
+    const schools = readSchools();
+    const index = schools.findIndex((school) => school.id === id);
+    if (index === -1) return { error: 'not-found' };
+
+    const field = type === 'school' ? 'favoriteSchool' : 'favoriteApplication';
+    schools[index] = { ...schools[index], [field]: saved === 'true' };
+    writeSchools(schools);
+    return { school: schools[index] };
+  }
+
+  return { searchSchools, findSchool, addSchool, updateApplication, listFavorites, setFavorite };
 }
 
 module.exports = { createSchoolDirectory, applicationStatuses };

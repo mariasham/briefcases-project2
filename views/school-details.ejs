@@ -11,8 +11,11 @@
 </head>
 
 <body>
-  <header class="site-header"><a href="/">Briefcases</a></header>
-  <main>
+  <header class="site-header">
+    <a href="/">Briefcases</a>
+    <nav aria-label="Main navigation"><a href="/favorites">Favorites</a></nav>
+  </header>
+    <main>
     <p><a href="/">Back to directory</a></p>
     <h1>
       <%= school.name %>
@@ -21,6 +24,19 @@
       <%= school.city %>, <%= school.state %>
     </p>
     <p><a href="<%= school.url %>">Visit the admissions website</a></p>
+        <div class="favorite-actions">
+      <form action="/schools/<%= school.id %>/favorites/school" method="post">
+        <button type="submit" name="saved" value="<%= !school.favoriteSchool %>">
+          <%= school.favoriteSchool ? 'Unfavorite school' : 'Favorite school' %>
+        </button>
+      </form>
+
+      <form action="/schools/<%= school.id %>/favorites/application" method="post">
+        <button type="submit" name="saved" value="<%= !school.favoriteApplication %>">
+          <%= school.favoriteApplication ? 'Unfavorite application' : 'Favorite application' %>
+        </button>
+      </form>
+    </div>
     <section aria-labelledby="application-heading">
       <h2 id="application-heading">My Application</h2>
       <% if (errors.length) { %>

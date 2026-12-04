@@ -45,6 +45,21 @@ function createApp(dataFile = process.env.BRIEFCASES_DATA_FILE || path.join(__di
     response.redirect(303, `/schools/${school.id}`);
   });
 
+    app.get('/favorites', (request, response) => {
+    response.render('favorites', directory.listFavorites());
+  });
+
+  app.post('/schools/:id/favorites/:type', (request, response) => {
+    const result = directory.setFavorite(
+      request.params.id,
+      request.params.type,
+      request.body?.saved
+    );
+
+    if (result.error === 'invalid') return response.status(400).send('Invalid favorite choice.');
+    if (result.error === 'not-found') return response.status(404).send('School not found.');
+    response.redirect(303, `/schools/${result.school.id}`);
+  });
   return app;
 }
 

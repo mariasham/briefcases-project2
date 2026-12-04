@@ -124,3 +124,14 @@ main a {
 .school-form textarea {
     resize: vertical;
 }
+
+.site-header, .favorite-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-header nav a { font: 1rem system-ui, sans-serif; }
+.favorite-actions { margin: 1.25rem 0; }
+.school-list h3 { margin: 0; font: bold 1.2rem Georgia, serif; }
